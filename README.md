@@ -86,7 +86,7 @@ Topo do `css/style.css` (`:root`). Verde Shave `#446D33` (amostrado do logo), ve
 ## O que ficou para preencher / confirmar
 
 **[PREENCHER]**
-1. **Domínio do site**: `[PREENCHER-DOMINIO]` no `og:image` e no JSON-LD (`url`, `image`, `logo`). Também descomente a linha do `canonical`. Sem domínio absoluto, a prévia do link no WhatsApp/Instagram não mostra a foto.
+1. **Domínio do site**: hoje é `shave-st-anne-five.vercel.app` (Vercel), usado em `canonical`, `og:url`, `og:image` e no JSON-LD. Se a barbearia tiver um domínio próprio, use "Localizar e substituir" no `index.html` trocando `shave-st-anne-five.vercel.app` pelo novo domínio.
 2. **"Site por [MINHA EMPRESA]"** no rodapé.
 
 **[CONFIRMAR] com o cliente**
