@@ -133,30 +133,28 @@
 
 <main id="conteudo">
 
-<!-- HERO: "VISAGISMO" com o vídeo do espaço dentro das letras; ao rolar, a máscara cresce até o vídeo ocupar a tela -->
+<!-- HERO: vídeo do espaço inteiro. Celular: tela cheia. Desktop: vídeo vertical num quadro + o mesmo vídeo desfocado ao fundo -->
 <section class="hero" id="inicio" aria-labelledby="hero-titulo">
   <div class="hero__palco">
+    <video class="hero__fundo" muted playsinline loop preload="none" data-src="assets/espaco/hero-loop" aria-hidden="true" width="720" height="1280"></video>
     <video class="hero__video" muted playsinline loop autoplay preload="auto" poster="assets/espaco/hero-loop-poster.webp" data-src="assets/espaco/hero-loop" aria-hidden="true" width="720" height="1280"></video>
     <script>
       // O vídeo do hero começa a baixar e tocar já na leitura do HTML, sem esperar GSAP/Lenis/main.js.
+      // No desktop, o mesmo arquivo também alimenta o fundo desfocado.
       (function (v, h) {
         if (h.classList.contains('so-poster')) return;
-        v.dataset.pronto = '1';
-        v.muted = true;
-        v.src = v.dataset.src + '-' + (window.innerWidth < 768 ? 540 : 720) + '.mp4';
-        var p = v.play(); if (p && p.catch) p.catch(function () {});
+        var desktop = window.matchMedia('(min-width: 768px) and (min-aspect-ratio: 1/1)').matches;
+        var arquivo = v.dataset.src + '-' + (window.innerWidth < 768 ? 540 : 720) + '.mp4';
+        var lista = [v];
+        if (desktop) lista.push(v.previousElementSibling);
+        lista.forEach(function (x) {
+          x.dataset.pronto = '1'; x.muted = true; x.src = arquivo;
+          var p = x.play(); if (p && p.catch) p.catch(function () {});
+        });
       })(document.currentScript.previousElementSibling, document.documentElement);
     </script>
     <div class="hero__veu" aria-hidden="true"></div>
-    <svg class="hero__mascara" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs>
-        <mask id="mascara-visagismo" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
-          <rect width="1600" height="900" fill="#fff"/>
-          <text class="hero__letras" x="800" y="540" text-anchor="middle" textLength="1380" lengthAdjust="spacingAndGlyphs" fill="#000">VISAGISMO</text>
-        </mask>
-      </defs>
-      <rect class="hero__tampa" width="1600" height="900" mask="url(#mascara-visagismo)"/>
-    </svg>
+    <p class="hero__legenda mono" aria-hidden="true"><span>Sala 8</span> Jaraguá do Sul</p>
     <h1 class="hero__titulo" id="hero-titulo"><span class="hero__palavra">Visagismo</span><span class="sr-only">: Shave St. Anne, a 1ª barbearia visagista de Jaraguá do Sul</span></h1>
     <p class="hero__meta mono" data-hero-some><span>Shave St. Anne</span><span class="estrela">✦</span><span>Barbearia e Visagismo</span></p>
     <div class="hero__frase" data-hero-frase>

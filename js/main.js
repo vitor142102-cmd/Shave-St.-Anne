@@ -331,25 +331,23 @@
 
     /* ---- HERO ---- */
     mm.add('(min-width: 768px)', function () {
-      var svg = $('.hero__mascara'), letras = $('.hero__letras');
-      // ponto de zoom: no meio da haste do "I" (2ª letra), para o vídeo tomar a tela ao crescer
-      var origem = function () {
-        var ext = letras.getExtentOfChar(1), m = svg.getScreenCTM(), r = svg.getBoundingClientRect();
-        var p = svg.createSVGPoint(); p.x = ext.x + ext.width / 2; p.y = ext.y + ext.height * 0.62;
-        var s = p.matrixTransform(m);
-        return { x: s.x - r.left, y: s.y - r.top, haste: Math.max(4, ext.width * m.a * 0.42) };
-      };
-      var o = origem();
-      gsap.set(svg, { transformOrigin: o.x + 'px ' + o.y + 'px' });
-      gsap.from(svg, { scale: 1.12, autoAlpha: 0, duration: 1.8, ease: EASE, delay: 0.1 });
-      gsap.from('[data-hero-some]', { autoAlpha: 0, y: 16, duration: 1.4, ease: EASE, stagger: 0.1, delay: 0.5 });
-      var tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=140%', pin: '.hero__palco', scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true,
-        onRefresh: function () { o = origem(); gsap.set(svg, { transformOrigin: o.x + 'px ' + o.y + 'px' }); } } });
-      tl.to('[data-hero-some]', { autoAlpha: 0, duration: 0.15 }, 0)
-        .to(svg, { scale: function () { return Math.min(90, Math.max(window.innerWidth, window.innerHeight) * 2.4 / o.haste); }, ease: 'power2.in', duration: 0.7 }, 0)
-        .to(svg, { autoAlpha: 0, duration: 0.05 }, 0.68)
-        .to('.hero__veu', { opacity: 1, duration: 0.25 }, 0.6)
-        .to('[data-hero-frase]', { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out' }, 0.72);
+      var quadro = window.matchMedia('(min-aspect-ratio: 1/1)').matches;
+      var palavra = split($('.hero__palavra'), 'chars');
+      if (palavra) gsap.from(palavra.chars, { yPercent: 110, duration: 1.5, ease: EASE, stagger: 0.035, delay: 0.2 });
+      gsap.to('[data-hero-frase]', { autoAlpha: 1, y: 0, duration: 1.4, ease: EASE, delay: 0.7 });
+      gsap.from('[data-hero-some]', { autoAlpha: 0, y: 14, duration: 1.2, ease: EASE, stagger: 0.1, delay: 0.9 });
+      if (quadro) {
+        // o quadro do vídeo abre de baixo para cima; o fundo desfocado acende junto
+        gsap.fromTo('.hero__video', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.7, ease: 'expo.inOut', clearProps: 'clipPath' });
+        gsap.from('.hero__fundo', { opacity: 0, duration: 2.2, ease: 'power2.out' });
+        gsap.from('.hero__legenda', { autoAlpha: 0, y: 10, duration: 1, ease: EASE, delay: 1.4 });
+        // rolagem: o quadro sobe um pouco mais devagar e o fundo se aproxima
+        gsap.to('.hero__video, .hero__legenda', { y: function () { return -window.innerHeight * 0.12; }, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
+        gsap.to('.hero__fundo', { scale: 1.25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      } else {
+        gsap.from('.hero__video', { scale: 1.2, duration: 2.2, ease: EASE });
+        gsap.to('.hero__video', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      }
     });
     mm.add('(max-width: 767px)', function () {
       // a palavra é o LCP no celular: fica visível desde o início; quem entra é o vídeo
