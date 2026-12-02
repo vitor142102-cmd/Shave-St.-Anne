@@ -37,7 +37,7 @@
     var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]movimento=1/.test(location.search);
     var economia = navigator.connection && navigator.connection.saveData;
     if (reduz) h.classList.add('reduz-movimento');
-    if (reduz || economia) h.classList.add('so-poster');
+    if (economia) h.classList.add('so-poster');
   })(document);
 </script>
 
@@ -169,6 +169,7 @@
     <div class="hero__pe mono" data-hero-some>
       <span>1ª barbearia visagista de Jaraguá do Sul</span>
       <span class="hero__nota">★ 5,0 · 171 avaliações no Google</span>
+      <button class="hero__pausa" type="button" data-pausa-hero aria-pressed="false">Pausar vídeo</button>
       <a class="hero__role" href="#manifesto">Role <span aria-hidden="true">↓</span></a>
     </div>
   </div>

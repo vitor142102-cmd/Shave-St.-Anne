@@ -515,3 +515,17 @@ html:not(.js) .zap { transform: none; opacity: 1; }
 
 .link-seta i { font-style: normal; }
 @media (max-width: 599px) { .oculta-mob { display: none; } .hero__acoes { flex-wrap: nowrap; gap: 18px; } .hero__acoes .btn { padding: 0 20px; } }
+
+/* esconde o botão de play nativo do iOS (Modo de Pouca Energia); o vídeo começa no primeiro toque */
+video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+video::-webkit-media-controls { display: none !important; }
+.player__video::-webkit-media-controls, .caixa__video::-webkit-media-controls { display: flex !important; }
+
+/* pausar o vídeo do hero */
+.hero__pausa {
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--suave);
+  min-height: 44px; padding: 0 4px; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 12px) / 0 1px no-repeat;
+  transition: color .4s, background-size .6s var(--ease);
+}
+.hero__pausa:hover, .hero__pausa:focus-visible { color: var(--marfim); background-size: 100% 1px; }
+@media (max-width: 599px) { .hero__role { display: none; } .hero__pe { font-size: .6rem; letter-spacing: .04em; } .hero__pe > *, .hero__pausa { white-space: nowrap; font-size: .6rem; letter-spacing: .04em; } }

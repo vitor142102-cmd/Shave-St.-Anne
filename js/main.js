@@ -98,16 +98,45 @@
     }, { rootMargin: '900px 0px' });
     comPoster.forEach(function (v) { ioPoster.observe(v); });
   } else comPoster.forEach(porPoster);
+  var visiveis = [];
+  var heroVideo = $('.hero__video'), botaoPausa = $('[data-pausa-hero]');
+  var rotuloPausa = function () {
+    if (!botaoPausa || !heroVideo) return;
+    var parado = heroVideo.paused;
+    botaoPausa.textContent = parado ? 'Tocar vídeo' : 'Pausar vídeo';
+    botaoPausa.setAttribute('aria-pressed', parado ? 'true' : 'false');
+  };
+  var tocar = function (v) {
+    if (v.dataset.pausadoUsuario) return;
+    prepararVideo(v);
+    var p = v.play(); if (p && p.catch) p.catch(function () { if (v === heroVideo) rotuloPausa(); });
+  };
   if (!soPoster && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) {
         var v = en.target;
-        if (en.isIntersecting) { prepararVideo(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        else if (!v.paused) v.pause();
+        if (en.isIntersecting) { if (visiveis.indexOf(v) < 0) visiveis.push(v); tocar(v); }
+        else { visiveis = visiveis.filter(function (x) { return x !== v; }); if (!v.paused) v.pause(); }
       });
     }, { rootMargin: '120px 0px', threshold: 0.15 });
     videosLoop.forEach(function (v) { io.observe(v); });
     d.addEventListener('visibilitychange', function () { if (d.hidden) videosLoop.forEach(function (v) { v.pause(); }); });
+    // iPhone em Modo de Pouca Energia bloqueia o autoplay: o primeiro toque (gesto do usuário) libera os vídeos visíveis
+    var liberar = function (e) {
+      if (e && e.target && e.target.closest && e.target.closest('[data-pausa-hero]')) return;
+      visiveis.forEach(function (v) { if (v.paused) tocar(v); });
+      ['touchend', 'click', 'keydown'].forEach(function (t) { d.removeEventListener(t, liberar, true); });
+    };
+    ['touchend', 'click', 'keydown'].forEach(function (t) { d.addEventListener(t, liberar, { capture: true, passive: true }); });
+  }
+  if (heroVideo && botaoPausa) {
+    heroVideo.addEventListener('play', rotuloPausa);
+    heroVideo.addEventListener('pause', rotuloPausa);
+    botaoPausa.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (heroVideo.paused) { delete heroVideo.dataset.pausadoUsuario; prepararVideo(heroVideo); heroVideo.play().catch(function () {}); }
+      else { heroVideo.dataset.pausadoUsuario = '1'; heroVideo.pause(); }
+    });
   }
 
   /* ---------------- player do Matheus (som + legenda) ---------------- */
