@@ -136,7 +136,17 @@
 <!-- HERO: "VISAGISMO" com o vídeo do espaço dentro das letras; ao rolar, a máscara cresce até o vídeo ocupar a tela -->
 <section class="hero" id="inicio" aria-labelledby="hero-titulo">
   <div class="hero__palco">
-    <video class="hero__video" muted playsinline loop preload="none" poster="assets/espaco/hero-loop-poster.webp" data-src="assets/espaco/hero-loop" data-autoplay aria-hidden="true" width="720" height="1280"></video>
+    <video class="hero__video" muted playsinline loop autoplay preload="auto" poster="assets/espaco/hero-loop-poster.webp" data-src="assets/espaco/hero-loop" aria-hidden="true" width="720" height="1280"></video>
+    <script>
+      // O vídeo do hero começa a baixar e tocar já na leitura do HTML, sem esperar GSAP/Lenis/main.js.
+      (function (v, h) {
+        if (h.classList.contains('so-poster')) return;
+        v.dataset.pronto = '1';
+        v.muted = true;
+        v.src = v.dataset.src + '-' + (window.innerWidth < 768 ? 540 : 720) + '.mp4';
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      })(document.currentScript.previousElementSibling, document.documentElement);
+    </script>
     <div class="hero__veu" aria-hidden="true"></div>
     <svg class="hero__mascara" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <defs>
