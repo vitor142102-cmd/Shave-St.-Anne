@@ -1,110 +1,83 @@
-# Shave St. Anne ✦ Barbearia e Visagismo: landing page
+# Shave St. Anne ✦ Barbearia e Visagismo — landing page (v2)
 
-Site estático (HTML + CSS + JS puro). Dá para hospedar em qualquer lugar: Netlify, Vercel, Hostinger, GitHub Pages, cPanel. Basta subir a pasta inteira.
+Site estático (HTML + CSS + JS puro), hospedável em qualquer lugar (hoje na Vercel).
+A v1 está guardada na tag git `v1` (`git checkout v1` para ver). Prints lado a lado em `_comparacao/`.
 
 ```
-index.html              página única (todas as seções)
-css/style.css           estilos (cores e fontes no topo, em :root)
-js/main.js              interações e animações (GSAP + ScrollTrigger + SplitText + Lenis via CDN)
-assets/fotos/           fotos originais (.jpg), logo.png, logo-branco.png, og-share.jpg
-assets/fotos/opt/       versões otimizadas de cada foto: AVIF, WebP e JPG em 2 larguras
-assets/fonts/           Instrument Serif + Inter Tight (locais, com preload)
-assets/favicon*.png/ico favicons gerados a partir do logo
-data/avaliacoes.json    avaliações reais (vazio = mostra só o bloco do Google)
+index.html               página única
+css/style.css            estilos (cores, fontes e tamanhos no topo, em :root)
+js/main.js               vídeos, player, comparadores e coreografia (GSAP + ScrollTrigger + SplitText + Lenis via CDN)
+assets/fonts/            Fraunces (títulos) · Satoshi (texto) · Geist Mono (medidas) — locais, woff2
+assets/espaco/           vídeo do hero, tour do espaço (vídeos + foto do salão)
+assets/consultoria/      vídeo completo do Matheus (com som), loop mudo, legenda .vtt, rosto da análise
+assets/barbeiros/        retratos e loops dos 3 barbeiros
+assets/antes-depois/     7 casos (caso-0X-antes / caso-0X-depois)
+assets/trabalhos/        6 vídeos de trabalhos (t01–t06)
+assets/fotos/            fotos da v1 ainda usadas (serviços, produtos, salão, logo, og-share)
+assets/novas-midias/     brutos recebidos (fora do git; não sobem para o site)
+data/avaliacoes.json     avaliações reais do Google
 ```
 
 ## Ver no computador
+`python -m http.server 5510` na pasta e abra `http://localhost:5510`.
+Com "reduzir movimento" ligado no sistema o site fica estático e os vídeos viram poster (acessibilidade);
+para ver o motion mesmo assim: `http://localhost:5510/?movimento=1`.
 
-Abra um terminal na pasta e rode `python -m http.server 5510`. Depois acesse `http://localhost:5510`.
-Abrir o `index.html` direto (duplo clique) também funciona, mas as avaliações do JSON só carregam via servidor.
-
-> **Testar as animações:** se o seu sistema estiver com "reduzir movimento" ligado, o site mostra a versão estática de propósito (acessibilidade). Para ver o motion completo mesmo assim, acesse `http://localhost:5510/?movimento=1`.
-> O preloader roda só na 1ª visita da sessão. Para revê-lo, abra uma aba anônima.
-
----
+## Estrutura da v2
+Hero ("VISAGISMO" com o vídeo dentro das letras) · 01 Manifesto · 02 Carta de serviços · 03 Consultoria (vídeo do Matheus + análise facial) · 04 Antes & Depois · 05 Barbeiros · 06 O espaço · 07 Trabalhos em vídeo · 08 Linha Shave · 09 Cursos · 10 Avaliações · 11 Localização · CTA final.
 
 ## Como trocar…
 
-### Links
-Use "Localizar e substituir" no `index.html`:
+**Links** — "Localizar e substituir" no `index.html`: agendamento `https://agendamento.avec.beauty/?slug=shave-stanne`; WhatsApp `https://wa.me/554796459086?text=...`; Cursos `https://wa.me/554784924409?text=...`; Instagrams dos barbeiros; Google; Facebook; Linktree. Mensagens do WhatsApp ficam no `?text=` (gere com `encodeURIComponent("...")` no console do navegador).
 
-| O quê | Valor atual |
-|---|---|
-| Agendar (App Shave / Avec), CTA principal | `https://agendamento.avec.beauty/?slug=shave-stanne` |
-| WhatsApp (agendamento) | `https://wa.me/554796459086?text=...` |
-| WhatsApp Cursos | `https://wa.me/554784924409?text=...` |
-| Avaliar no Google | `https://www.google.com/maps/place//data=!4m3!3m2!1s0x94de95827863dfcd...` |
-| Como chegar | `https://www.google.com/maps/search/?api=1&query=Shave+St.+Anne+...` |
-| Instagram | `https://www.instagram.com/shavestanne.visagismojaragua/` |
-| Facebook | `https://www.facebook.com/profile.php?id=61559972663357` |
-| Linktree | `https://linktr.ee/shave.stanne` |
+**Preços** — procure `servico__preco` e `produto__preco`; o R$ 500 da consultoria está em `consultoria__preco`. Atualize também `priceRange` no JSON-LD do `<head>`.
 
-As mensagens do WhatsApp ficam no `?text=` já codificadas. Para gerar uma nova, cole no console do navegador:
-`encodeURIComponent("Olá! Vim pelo site e ...")`.
+**Nomes e especialidades dos barbeiros** — seção `<!-- 05 OS 3 BARBEIROS -->`: `barbeiro__nome`, `barbeiro__cargo` e o texto do botão "Agendar com…". Hoje Andrey e Felipe estão com `[PREENCHER especialidade]`.
 
-### Preços
-No `index.html`, procure `servico__preco` (serviços), `produto__preco` (produtos) e `convite__preco` (consultoria). Também atualize `priceRange` no bloco JSON-LD do `<head>` se o menor ou o maior preço mudar.
-
-### Textos
-Todos os textos estão no `index.html`, em ordem de seção (cada seção começa com um comentário `<!-- N. NOME -->`).
-
-### Horário
-Em dois lugares: a lista `<dl class="horario">` (seção Contato) e `openingHoursSpecification` no JSON-LD do `<head>`.
-
-### Fotos
-Cada foto aparece assim no HTML:
-
-```html
-<picture>
-  <source type="image/avif" srcset="assets/fotos/opt/hero-01-480.avif 480w, assets/fotos/opt/hero-01-720.avif 720w" ...>
-  <source type="image/webp" srcset="...webp">
-  <img src="assets/fotos/opt/hero-01-720.jpg" srcset="...jpg" width="720" height="1280" alt="...">
-</picture>
+**Vídeos** — cada vídeo é um `<video data-src="assets/pasta/nome">`: o site escolhe sozinho `nome-720.mp4` (desktop) ou `nome-540.mp4` (celular) e mostra `nome-poster.webp` antes de tocar. Para trocar, gere os 3 arquivos com o mesmo nome. Receita (ffmpeg):
 ```
-
-O jeito mais simples de trocar: gere as versões novas com o **mesmo nome** e substitua os arquivos em `assets/fotos/opt/` (ex.: `hero-01-480.avif`, `hero-01-720.avif`, `.webp`, `.jpg`). Dá para gerar AVIF/WebP grátis em https://squoosh.app. Se a proporção da foto mudar, atualize `width`/`height` do `<img>`, que evitam pulo de layout. O lightbox usa o arquivo grande em `assets/fotos/<nome>.jpg`.
-
-### Antes & Depois
-No fim da seção `#antes-depois` há um `<template data-caso-tpl="N">` por caso, com duas `<picture>` (antes e depois). Para adicionar um caso: copie um template, mude o número, e copie também um botão `<button class="ad__aba" data-caso="N">`. O 1º caso também está nas duas camadas do comparador (`comparador__camada--antes/--depois`).
-
-### Avaliações
-`data/avaliacoes.json` tem 3 avaliações reais e públicas do Google (Carlos Eduardo Gretter, Junior Prim e Douglas Rochimbach, todas 5 estrelas), com o texto original, copiadas em 01/12/2026. Elas aparecem acima do bloco "Avaliações no Google". Se o arquivo ficar vazio (`[]`), o site mostra só o bloco do Google. Formato:
-
-```json
-[
-  { "nome": "Nome do cliente", "texto": "Texto exatamente como está no Google.", "nota": 5 }
-]
+ffmpeg -ss INICIO -t 8 -i bruto.mp4 -vf scale=720:-2,fps=30 -an -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart nome-720.mp4
+ffmpeg -ss INICIO -t 8 -i bruto.mp4 -vf scale=540:-2,fps=30 -an -c:v libx264 -preset slow -crf 29 -pix_fmt yuv420p -movflags +faststart nome-540.mp4
+ffmpeg -ss INICIO -i bruto.mp4 -frames:v 1 -vf scale=720:-2 nome-poster.webp
 ```
+Loops decorativos: sem áudio, 6–12 s, < 2,5 MB. Eles só tocam quando estão na tela.
 
-Use apenas avaliações reais, com o texto original.
+**Legenda do vídeo da consultoria** — `assets/consultoria/matheus-consultoria.vtt` (texto editável; transcrito com whisper e revisado à mão).
 
-### Cores e fontes
-Topo do `css/style.css` (`:root`). Verde Shave `#446D33` (amostrado do logo), verde-noite `#0E1711`, marfim `#F1ECE2`, sálvia `#C8CBBE`, champanhe `#C2A878` (só em fios e na ✦).
+**Fotos** — cada foto tem versões AVIF/WebP/JPG com o mesmo nome e largura no fim (ex.: `caso-02-depois-600.avif`, `-1125.avif`). Gere com o mesmo nome (https://squoosh.app) e, se mudar a proporção, ajuste `width`/`height` no `<img>`.
 
----
+**Antes & Depois** — o caso 01 é o da varredura por rolagem. Os outros ficam em `<template data-caso-tpl="N">` + um botão `data-caso="N"`.
 
-## O que ficou para preencher / confirmar
+**Avaliações** — `data/avaliacoes.json` (`nome`, `texto`, `nota`). Só avaliações reais, com o texto original.
 
-**[PREENCHER]**
-1. **Domínio do site**: hoje é `shave-st-anne-five.vercel.app` (Vercel), usado em `canonical`, `og:url`, `og:image` e no JSON-LD. Se a barbearia tiver um domínio próprio, use "Localizar e substituir" no `index.html` trocando `shave-st-anne-five.vercel.app` pelo novo domínio.
-2. **"Site por [MINHA EMPRESA]"** no rodapé.
+## Mapa de mídia (de onde veio cada arquivo)
+| Arquivo no site | Origem | Uso |
+|---|---|---|
+| espaco/hero-loop | v01 (Matheus na janela panorâmica), 13–21 s | vídeo dentro de "VISAGISMO" |
+| espaco/tour-drone | v03 (vídeo da barbearia), 0–4 s | tour 01 |
+| espaco/salao (foto) | foto do salão enviada | tour 02 |
+| espaco/tour-salao | v03, 3 trechos sem pessoas | tour 04 |
+| consultoria/matheus-consultoria | v09 "Um pouco sobre a consultoria", completo, com áudio | player |
+| consultoria/matheus-loop | v09, 43–50 s, mudo | loop "Assistir" |
+| consultoria/rosto | depois do caso 02 | base da análise facial |
+| barbeiros/matheus · andrey · felipe | frames e trechos de v09/v07, v12, v13 | seção 05 |
+| antes-depois/caso-01…07 | 7 fotos antes/depois enviadas | seção 04 |
+| trabalhos/t01…t06 | v05, v06, v04, v01, v10, v14 | seção 07 |
 
-**[CONFIRMAR] com o cliente**
-3. **Equipe**: nomes e funções de **Keiti Padilha** e **Andrey Guterres** (hoje aparece `[CONFIRMAR função]`), e se há mais profissionais.
-4. **Copy das 4 etapas do método** (seção "O que é visagismo") e do **Manifesto**: é copy sugerida. No manifesto, só a 1ª frase ("Cada trabalho começa muito antes da tesoura ou da máquina.") é do próprio Matheus, tirada da página da barbearia no Google.
-5. **Copy da Consultoria** e dos **Cursos Shave**: escrita a partir do site antigo (Google Sites) e da bio do Instagram.
-6. **Nota do Google** "5,0 · 171 avaliações" (hero e bloco de avaliações): dado real, conferido em 01/12/2026. Atualize de tempos em tempos (busque `171 avaliações` no HTML).
-7. **Horário**: tirado do Google Maps (Seg 14h–21h · Ter–Sex 8h–21h · Sáb 9h–17h · Dom fechado). Confirmar.
-8. **Facebook**: o link do Linktree (`profile.php?id=61559972663357`) redireciona para a página **do Matheus** (facebook.com/matheus.visagismo), não para uma página da barbearia. Confirmar qual usar.
+Descartados: v08 (360p, legenda queimada, rostos de banco de imagem), v11 (imagens de banco/IA e legenda queimada), v15 (cópia do v01), selfie do Matheus em outro local (logo "RMM" na parede).
+Manifesto: falas reais do Matheus (vídeo "imagem pessoal", v08). Citação da consultoria: fala dele no v09.
 
-**Fotos que faltam / que valem trocar**
-9. **Shampoo Cuidados Especiais Shave**: sem foto do produto. Hoje é um bloco verde com ✦. Arquivo esperado: `produto-shampoo`.
-10. **Retratos da Keiti e do Andrey**: hoje são blocos com a inicial. Arquivos esperados: `equipe-keiti`, `equipe-andrey`.
-11. **Fotos em alta resolução**: quase todas as fotos de pessoas são frames de reels do Instagram (720×1280). Ficam nítidas no celular, mas no desktop o ideal é ter os originais da câmera, principalmente para: hero (`hero-01`), retrato do visagismo (`visagismo-01`), antes/depois (`antes-0X`/`depois-0X`) e Matheus (`equipe-matheus`).
-12. **Logo vetorial (SVG/PDF)**: o `logo-branco.png` foi recortado do PNG de 600px do Linktree. Com o vetor, o header e o CTA final ficam mais nítidos.
-13. **Autorização de imagem** dos clientes que aparecem nas fotos e no antes/depois. Todas vieram do Instagram público da barbearia, do Matheus e da equipe, mas vale confirmar.
+## O que ainda falta / confirmar
+1. **Especialidades** de Andrey Guterres e Felipe Matos (`[PREENCHER especialidade]`) e confirmar a grafia "Felipe Matos" (tirada do nome do arquivo).
+2. **Keiti Padilha** saiu do site (não está entre os 3 barbeiros). Confirmar.
+3. **Agendar com [nome]**: os botões levam ao agendamento geral do Avec. Se o Avec tiver link direto por profissional, troque cada um.
+4. **Vídeos em 1080p**: todos os brutos são 720p (Reels). Com os originais da câmera, o hero e o tour ficam mais nítidos no desktop.
+5. **Foto do Shampoo Cuidados Especiais** (hoje só texto).
+6. **Etapas 03 e 04 da consultoria**: escritas a partir do vídeo e do "Projeto de Imagem" mostrado no Instagram — confirmar com o Matheus.
+7. **"Site por [MINHA EMPRESA]"** no rodapé.
+8. **Facebook**: o link do Linktree abre a página do Matheus, não a da barbearia.
+9. **Nota do Google (5,0 · 171)**: conferida em 01/12/2026; atualizar de tempos em tempos.
+10. **Autorização de imagem** dos clientes do antes/depois e dos vídeos.
 
-### Origem das fotos
-- Produtos (Cera, Óleo, Balm) e salão (`ambiente-01`): fotos originais publicadas no Linktree da Shave.
-- Todas as outras: frames dos reels de @shavestanne.visagismojaragua, @matheus.visagismo, @keiti_padilha e @andreybarberr_.
-- Nenhuma foto de banco de imagens.
+## Qualidade (medido localmente, Lighthouse mobile)
+Desempenho 89 · Acessibilidade 97 (com 2 ajustes feitos depois da medição) · Boas práticas 100 · SEO 100 · CLS 0,001 · 505 KB no carregamento inicial.

@@ -9,7 +9,6 @@
 <!-- Domínio: ao trocar para um domínio próprio, substitua "shave-st-anne-five.vercel.app" em todo o arquivo -->
 <link rel="canonical" href="https://shave-st-anne-five.vercel.app/">
 
-<!-- Open Graph / redes sociais -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shave-st-anne-five.vercel.app/">
 <meta property="og:locale" content="pt_BR">
@@ -25,23 +24,20 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-<!-- Fontes locais com preload -->
-<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Foto do hero com preload (LCP) -->
-<link rel="preload" as="image" type="image/avif" imagesrcset="assets/fotos/opt/hero-01-480.avif 480w, assets/fotos/opt/hero-01-720.avif 720w" imagesizes="(min-width: 1024px) 46vw, 100vw" fetchpriority="high">
-
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/espaco/hero-loop-poster.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 
 <script>
-  // Marca JS ativo e decide se o preloader roda (só na 1ª visita da sessão)
   (function (d) {
     var h = d.documentElement; h.classList.add('js');
-    try { if (sessionStorage.getItem('shave-visto')) h.classList.add('sem-preloader'); } catch (e) { h.classList.add('sem-preloader'); }
-    // ?movimento=1 força as animações (útil para testar em máquinas com 'reduzir movimento' ligado)
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]movimento=1/.test(location.search)) h.classList.add('sem-preloader', 'reduz-movimento');
+    var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]movimento=1/.test(location.search);
+    var economia = navigator.connection && navigator.connection.saveData;
+    if (reduz) h.classList.add('reduz-movimento');
+    if (reduz || economia) h.classList.add('so-poster');
   })(document);
 </script>
 
@@ -73,6 +69,11 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00" }
   ],
   "founder": { "@type": "Person", "name": "Matheus Santana", "jobTitle": "Estrategista de Imagem e Especialista em Visagismo" },
+  "employee": [
+    { "@type": "Person", "name": "Matheus Santana", "sameAs": "https://www.instagram.com/matheus.visagismo/" },
+    { "@type": "Person", "name": "Andrey Guterres", "sameAs": "https://www.instagram.com/andreybarberr_/" },
+    { "@type": "Person", "name": "Felipe Matos", "sameAs": "https://www.instagram.com/felipebarber_sc/" }
+  ],
   "sameAs": [
     "https://www.instagram.com/shavestanne.visagismojaragua/",
     "https://www.facebook.com/profile.php?id=61559972663357",
@@ -84,19 +85,10 @@
 
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-
-<!-- 0. PRELOADER (1ª visita) -->
-<div class="preloader" id="preloader" aria-hidden="true">
-  <svg class="preloader__estrela" viewBox="0 0 100 100"><path d="M50 0 C53 38 62 47 100 50 C62 53 53 62 50 100 C47 62 38 53 0 50 C38 47 47 38 50 0Z"/></svg>
-  <div class="preloader__logo"><img src="assets/fotos/logo-branco.png" alt="" width="391" height="152"></div>
-  <span class="preloader__contador" data-contador>000</span>
-  <span class="preloader__rodape">Barbearia e Visagismo · Jaraguá do Sul</span>
-</div>
-
 <div class="progresso" aria-hidden="true"><span></span></div>
 <div class="grao" aria-hidden="true"></div>
 
-<!-- 1. HEADER -->
+<!-- HEADER -->
 <header class="topo" id="topo">
   <div class="topo__barra wrap">
     <a class="topo__marca" href="#inicio" aria-label="Shave St. Anne — início">
@@ -104,434 +96,455 @@
     </a>
     <nav class="topo__nav" aria-label="Principal">
       <ul>
-        <li><a class="link-linha" href="#visagismo">Visagismo</a></li>
         <li><a class="link-linha" href="#servicos">Serviços</a></li>
+        <li><a class="link-linha" href="#consultoria">Consultoria</a></li>
         <li><a class="link-linha" href="#antes-depois">Antes &amp; Depois</a></li>
-        <li><a class="link-linha" href="#equipe">Equipe</a></li>
-        <li><a class="link-linha" href="#cursos">Cursos</a></li>
+        <li><a class="link-linha" href="#equipe">Barbeiros</a></li>
+        <li><a class="link-linha" href="#espaco">Espaço</a></li>
         <li><a class="link-linha" href="#contato">Contato</a></li>
       </ul>
     </nav>
-    <a class="btn btn--claro btn--pq topo__agendar" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-magnetic data-cursor="Agendar"><span>Agendar</span></a>
+    <a class="btn btn--claro btn--pq topo__agendar" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span>Agendar</span></a>
     <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
       <span class="topo__menu-rot">Menu</span><span class="topo__menu-linhas"><i></i><i></i></span>
     </button>
   </div>
 </header>
 
-<!-- Menu mobile fullscreen -->
 <div class="menu-mobile" id="menu-mobile" hidden>
   <nav aria-label="Menu">
     <ol>
-      <li><a href="#visagismo"><small>01</small>Visagismo</a></li>
       <li><a href="#servicos"><small>02</small>Serviços</a></li>
-      <li><a href="#antes-depois"><small>03</small>Antes &amp; Depois</a></li>
-      <li><a href="#equipe"><small>04</small>Equipe</a></li>
-      <li><a href="#cursos"><small>05</small>Cursos</a></li>
-      <li><a href="#contato"><small>06</small>Contato</a></li>
+      <li><a href="#consultoria"><small>03</small>Consultoria</a></li>
+      <li><a href="#antes-depois"><small>04</small>Antes &amp; Depois</a></li>
+      <li><a href="#equipe"><small>05</small>Barbeiros</a></li>
+      <li><a href="#espaco"><small>06</small>Espaço</a></li>
+      <li><a href="#contato"><small>11</small>Contato</a></li>
     </ol>
   </nav>
   <div class="menu-mobile__pe">
     <a class="btn btn--claro" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar horário</span></a>
-    <div class="menu-mobile__info">
-      <a class="link-linha" href="https://wa.me/554796459086?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Shave%20St.%20Anne." target="_blank" rel="noopener">WhatsApp (47) 99645-9086</a>
-      <a class="link-linha" href="https://www.instagram.com/shavestanne.visagismojaragua/" target="_blank" rel="noopener">Instagram</a>
+    <div class="menu-mobile__info mono">
+      <a href="https://wa.me/554796459086?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Shave%20St.%20Anne." target="_blank" rel="noopener">WhatsApp ↗</a>
+      <a href="https://www.instagram.com/shavestanne.visagismojaragua/" target="_blank" rel="noopener">Instagram ↗</a>
     </div>
   </div>
 </div>
 
 <main id="conteudo">
 
-<!-- 2. HERO -->
+<!-- HERO: "VISAGISMO" com o vídeo do espaço dentro das letras; ao rolar, a máscara cresce até o vídeo ocupar a tela -->
 <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-  <div class="hero__foto">
-    <div class="hero__foto-inner">
-      <picture><source type="image/avif" srcset="assets/fotos/opt/hero-01-480.avif 480w, assets/fotos/opt/hero-01-720.avif 720w" sizes="(min-width: 1024px) 46vw, 100vw"><source type="image/webp" srcset="assets/fotos/opt/hero-01-480.webp 480w, assets/fotos/opt/hero-01-720.webp 720w" sizes="(min-width: 1024px) 46vw, 100vw"><img class="hero__img" src="assets/fotos/opt/hero-01-720.jpg" srcset="assets/fotos/opt/hero-01-480.jpg 480w, assets/fotos/opt/hero-01-720.jpg 720w" sizes="(min-width: 1024px) 46vw, 100vw" width="720" height="1280" alt="Cliente de perfil em frente à espiral áurea da parede da Shave St. Anne, com corte visagista finalizado" fetchpriority="high" decoding="async" data-foto="hero-01"></picture>
-    </div>
-    <svg class="hero__espiral" viewBox="0 0 1000 1618" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g transform="translate(1000 0) rotate(90)">
-        <g class="espiral__grade"><path d="M1000 0V1000M1000 618H1618M1236 618V1000M1000 764H1236M1146 618V764M1146 708H1236M1180 708V764M1146 730H1180"/></g>
-        <path class="espiral__curva" pathLength="1" d="M0 1000 A1000 1000 0 0 1 1000 0 A618 618 0 0 1 1618 618 A382 382 0 0 1 1236 1000 A236 236 0 0 1 1000 764 A146 146 0 0 1 1146 618 A90 90 0 0 1 1236 708 A56 56 0 0 1 1180 764 A34 34 0 0 1 1146 730 A22 22 0 0 1 1168 708"/>
-      </g>
+  <div class="hero__palco">
+    <video class="hero__video" muted playsinline loop preload="none" poster="assets/espaco/hero-loop-poster.webp" data-src="assets/espaco/hero-loop" data-autoplay aria-hidden="true" width="720" height="1280"></video>
+    <div class="hero__veu" aria-hidden="true"></div>
+    <svg class="hero__mascara" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="mascara-visagismo" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+          <rect width="1600" height="900" fill="#fff"/>
+          <text class="hero__letras" x="800" y="540" text-anchor="middle" textLength="1380" lengthAdjust="spacingAndGlyphs" fill="#000">VISAGISMO</text>
+        </mask>
+      </defs>
+      <rect class="hero__tampa" width="1600" height="900" mask="url(#mascara-visagismo)"/>
     </svg>
-    <span class="hero__medida" aria-hidden="true">φ 1,618</span>
-  </div>
-
-  <div class="hero__texto wrap">
-    <p class="rotulo" data-entra><span class="estrela">✦</span> 1ª Barbearia Visagista de Jaraguá do Sul</p>
-    <h1 class="hero__titulo" id="hero-titulo" data-split>Sua imagem em <em>sintonia</em> com o seu estilo de vida.</h1>
-    <div class="hero__acoes" data-entra>
-      <a class="btn btn--claro" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-magnetic data-cursor="Agendar"><span>Agendar horário</span></a>
-      <a class="link-seta" href="#consultoria">Consultoria<i class="oculta-mob"> de Visagismo</i> <span aria-hidden="true">→</span></a>
+    <h1 class="hero__titulo" id="hero-titulo"><span class="hero__palavra">Visagismo</span><span class="sr-only">: Shave St. Anne, a 1ª barbearia visagista de Jaraguá do Sul</span></h1>
+    <p class="hero__meta mono" data-hero-some><span>Shave St. Anne</span><span class="estrela">✦</span><span>Barbearia e Visagismo</span></p>
+    <div class="hero__frase" data-hero-frase>
+      <p class="hero__lead">Sua imagem em <em>sintonia</em> com o seu estilo de vida e personalidade.</p>
+      <div class="hero__acoes">
+        <a class="btn btn--claro" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span>Agendar horário</span></a>
+        <a class="link-seta" href="#consultoria">Consultoria<i class="oculta-mob"> de visagismo</i> <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="hero__pe mono" data-hero-some>
+      <span>1ª barbearia visagista de Jaraguá do Sul</span>
+      <span class="hero__nota">★ 5,0 · 171 avaliações no Google</span>
+      <a class="hero__role" href="#manifesto">Role <span aria-hidden="true">↓</span></a>
     </div>
   </div>
-  <div class="hero__pe wrap">
-    <span class="hero__nota" data-entra><span class="estrela">★</span> 5,0 no Google · 171 avaliações</span>
-    <a class="hero__role" href="#manifesto" aria-label="Rolar para a próxima seção" data-entra><span>Role</span><span class="hero__role-linha" aria-hidden="true"></span></a>
-  </div>
 </section>
 
-<!-- 3. MARQUEE -->
-<div class="faixa" aria-hidden="true">
-  <div class="faixa__trilho">
-    <span>Barbearia <i>✦</i> Visagismo <i>✦</i> Estratégia de Imagem <i>✦</i> Jaraguá do Sul <i>✦</i>&nbsp;</span>
-    <span>Barbearia <i>✦</i> Visagismo <i>✦</i> Estratégia de Imagem <i>✦</i> Jaraguá do Sul <i>✦</i>&nbsp;</span>
-    <span>Barbearia <i>✦</i> Visagismo <i>✦</i> Estratégia de Imagem <i>✦</i> Jaraguá do Sul <i>✦</i>&nbsp;</span>
-    <span>Barbearia <i>✦</i> Visagismo <i>✦</i> Estratégia de Imagem <i>✦</i> Jaraguá do Sul <i>✦</i>&nbsp;</span>
-  </div>
-</div>
-
-<!-- MANIFESTO: palavras acendem com a rolagem
-     [COPY: 1ª frase é do próprio Matheus no Google; o restante é sugerido — confirmar] -->
+<!-- 01 MANIFESTO — falas reais do Matheus (vídeo "imagem pessoal") -->
 <section class="manifesto" id="manifesto" aria-label="Manifesto">
-  <div class="wrap">
-    <div class="cab"><span class="cab__idx">(00)</span><span class="cab__rot">Manifesto</span></div>
-    <p class="manifesto__texto" data-palavras>Cada trabalho começa muito antes da tesoura ou da máquina. Começa na leitura do seu rosto, da sua rotina e do que você quer <em>transmitir</em>.</p>
-    <p class="manifesto__assinatura"><span class="estrela">✦</span> Shave St. Anne · Barbearia e Visagismo</p>
+  <div class="wrap grade">
+    <p class="rot mono"><span>01</span> Manifesto</p>
+    <blockquote class="manifesto__citacao">
+      <p data-palavras>Mesmo quando você não fala nada, o seu <em>rosto</em> já está passando uma <em>mensagem</em>.</p>
+    </blockquote>
+    <div class="manifesto__apoio">
+      <p>“Linhas retas transmitem força e autoridade. Linhas arredondadas passam proximidade e simpatia. O visagismo trabalha exatamente isso: alinhar sua imagem com intenção.”</p>
+      <p class="mono assinatura">— Matheus Santana, fundador</p>
+    </div>
   </div>
 </section>
 
-<!-- 4. O QUE É VISAGISMO (seção-assinatura, pinada no desktop)
-     [COPY SUGERIDA — confirmar textos das 4 etapas com o cliente] -->
-<section class="visagismo" id="visagismo" aria-labelledby="visagismo-titulo">
-  <div class="visagismo__pin">
-    <div class="wrap visagismo__grade">
-      <div class="visagismo__cabeca">
-        <div class="cab"><span class="cab__idx">(01)</span><span class="cab__rot">O método</span></div>
-        <h2 class="t-xl" id="visagismo-titulo" data-split>O que é <em>visagismo</em></h2>
-        <p class="visagismo__lead">A leitura do seu rosto e da sua personalidade para construir uma imagem que faça sentido para você. Técnica, estética e funcionalidade no mesmo projeto.</p>
+<!-- 02 CARTA DE SERVIÇOS -->
+<section class="carta secao-clara" id="servicos" aria-labelledby="carta-titulo">
+  <div class="wrap grade">
+    <div class="carta__lado">
+      <p class="rot mono"><span>02</span> Carta de serviços</p>
+      <h2 class="t-xl" id="carta-titulo" data-linhas>Serviços<br><em>sob medida</em></h2>
+      <p class="carta__apoio">Do corte de rotina à consultoria completa. Todos agendados pelo App Shave.</p>
+      <figure class="carta__quadro" aria-hidden="true">
+        <img class="carta__quadro-img" src="assets/fotos/opt/servico-corte-480.webp" alt="" width="480" height="640" loading="lazy">
+        <figcaption class="mono carta__quadro-rot">Corte de Cabelo Shave</figcaption>
+      </figure>
+    </div>
+    <div class="carta__listas">
+      <div class="carta__grupo">
+        <h3 class="carta__grupo-titulo"><span>Rituais de Cuidado</span><small class="mono">a partir de R$ 45</small></h3>
+        <ul>
+          <li class="servico" data-img="servico-corte" data-nome="Corte de Cabelo Shave">
+            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-corte-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-corte-mini-160.webp"><img src="assets/fotos/opt/servico-corte-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Corte de Cabelo Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco mono">R$ 50</span></a>
+            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-corte-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-corte-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-corte-480.jpg" srcset="assets/fotos/opt/servico-corte-480.jpg 480w" sizes="90vw" width="480" height="640" alt="Corte com tesoura e pente na nuca" loading="lazy" decoding="async"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar corte</span></a></div>
+          </li>
+          <li class="servico" data-img="servico-barboterapia" data-nome="Barboterapia Shave">
+            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-barboterapia-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-barboterapia-mini-160.webp"><img src="assets/fotos/opt/servico-barboterapia-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Barboterapia Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco mono">R$ 50</span></a>
+            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-barboterapia-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-barboterapia-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-barboterapia-480.jpg" srcset="assets/fotos/opt/servico-barboterapia-480.jpg 480w" sizes="90vw" width="480" height="640" alt="Barboterapia com cliente reclinado" loading="lazy" decoding="async"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar barboterapia</span></a></div>
+          </li>
+          <li class="servico" data-img="servico-hidratacao" data-nome="Hidratação Capilar Shave">
+            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-hidratacao-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-hidratacao-mini-160.webp"><img src="assets/fotos/opt/servico-hidratacao-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Hidratação Capilar Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco mono">R$ 45</span></a>
+            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-hidratacao-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-hidratacao-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-hidratacao-480.jpg" srcset="assets/fotos/opt/servico-hidratacao-480.jpg 480w" sizes="90vw" width="480" height="413" alt="Bancada de produtos e lavatório da Shave St. Anne" loading="lazy" decoding="async"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar hidratação</span></a></div>
+          </li>
+          <li class="servico" data-img="servico-selagem" data-nome="Selagem Shave">
+            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-selagem-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-selagem-mini-160.webp"><img src="assets/fotos/opt/servico-selagem-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Selagem Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco mono">R$ 85</span></a>
+            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-selagem-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-selagem-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-selagem-480.jpg" srcset="assets/fotos/opt/servico-selagem-480.jpg 480w" sizes="90vw" width="480" height="640" alt="Finalização com secador" loading="lazy" decoding="async"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar selagem</span></a></div>
+          </li>
+        </ul>
       </div>
+      <div class="carta__grupo">
+        <h3 class="carta__grupo-titulo"><span>Experiências Signature</span><small class="mono">atendimento visagista</small></h3>
+        <ul>
+          <li class="servico" data-img="consultoria-02" data-nome="Consultoria de Visagismo Shave">
+            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/consultoria-02-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/consultoria-02-mini-160.webp"><img src="assets/fotos/opt/consultoria-02-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Consultoria de Visagismo Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco mono">R$ 500</span></a>
+            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/consultoria-02-480.avif 480w, assets/fotos/opt/consultoria-02-720.avif 720w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/consultoria-02-480.webp 480w, assets/fotos/opt/consultoria-02-720.webp 720w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/consultoria-02-720.jpg" srcset="assets/fotos/opt/consultoria-02-480.jpg 480w, assets/fotos/opt/consultoria-02-720.jpg 720w" sizes="90vw" width="720" height="1280" alt="Análise de cores durante a consultoria de visagismo" loading="lazy" decoding="async"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar consultoria</span></a></div>
+          </li>
+          <li class="servico" data-img="servico-corte-barba" data-nome="Corte e Barba Visagista">
+            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-corte-barba-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-corte-barba-mini-160.webp"><img src="assets/fotos/opt/servico-corte-barba-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Corte e Barba Visagista</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco mono">R$ 300</span></a>
+            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-corte-barba-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-corte-barba-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-corte-barba-480.jpg" srcset="assets/fotos/opt/servico-corte-barba-480.jpg 480w" sizes="90vw" width="480" height="640" alt="Acabamento de barba com tesoura e pente" loading="lazy" decoding="async"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar corte e barba</span></a></div>
+          </li>
+          <li class="servico" data-img="servico-micropigmentacao" data-nome="Micropigmentação Shave">
+            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-micropigmentacao-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-micropigmentacao-mini-160.webp"><img src="assets/fotos/opt/servico-micropigmentacao-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Micropigmentação Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco mono">R$ 400</span></a>
+            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-micropigmentacao-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-micropigmentacao-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-micropigmentacao-480.jpg" srcset="assets/fotos/opt/servico-micropigmentacao-480.jpg 480w" sizes="90vw" width="480" height="640" alt="Detalhe de acabamento de precisão" loading="lazy" decoding="async"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar micropigmentação</span></a></div>
+          </li>
+          <li class="servico" data-img="servico-preenchimento" data-nome="Preenchimento de Barba Shave">
+            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-preenchimento-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-preenchimento-mini-160.webp"><img src="assets/fotos/opt/servico-preenchimento-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Preenchimento de Barba Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco mono">R$ 300</span></a>
+            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-preenchimento-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-preenchimento-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-preenchimento-480.jpg" srcset="assets/fotos/opt/servico-preenchimento-480.jpg 480w" sizes="90vw" width="480" height="640" alt="Barba sendo desenhada com máquina" loading="lazy" decoding="async"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar preenchimento</span></a></div>
+          </li>
+        </ul>
+      </div>
+      <a class="btn btn--escuro carta__cta" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span>Ver horários no App Shave</span></a>
+    </div>
+  </div>
+</section>
 
-      <figure class="visagismo__retrato">
-        <picture><source type="image/avif" srcset="assets/fotos/opt/visagismo-01-480.avif 480w, assets/fotos/opt/visagismo-01-720.avif 720w" sizes="(min-width: 1024px) 34vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/visagismo-01-480.webp 480w, assets/fotos/opt/visagismo-01-720.webp 720w" sizes="(min-width: 1024px) 34vw, 92vw"><img class="visagismo__img" src="assets/fotos/opt/visagismo-01-720.jpg" srcset="assets/fotos/opt/visagismo-01-480.jpg 480w, assets/fotos/opt/visagismo-01-720.jpg 720w" sizes="(min-width: 1024px) 34vw, 92vw" width="720" height="960" alt="Cliente sentado em frente à espiral áurea, rosto em leve três-quartos, durante a leitura visagista" loading="lazy" decoding="async" data-foto="visagismo-01"></picture>
-        <svg class="analise" viewBox="0 0 720 960" aria-hidden="true">
-          <g class="analise__g" data-etapa="1">
-            <path class="traco" pathLength="1" d="M408 150V640"/>
-            <path class="traco" pathLength="1" d="M362 284 C410 280 444 306 450 352 C456 398 452 450 434 494 C420 526 404 540 392 541 C366 542 334 530 314 512 C292 488 279 456 276 418 C272 372 276 330 296 306 C312 292 334 286 362 284Z"/>
-            <text class="analise__rot" x="420" y="166">eixo</text>
+<!-- 03 CONSULTORIA DE VISAGISMO — o Matheus como protagonista -->
+<section class="consultoria" id="consultoria" aria-labelledby="consultoria-titulo">
+  <div class="wrap grade consultoria__topo">
+    <p class="rot mono"><span>03</span> Experiência Signature</p>
+    <div class="consultoria__filme">
+      <button class="filme" type="button" data-abre-player data-cursor="Assistir" aria-label="Assistir · 0:57 — vídeo do Matheus explicando a consultoria, com som e legenda">
+        <video class="filme__video" muted playsinline loop preload="none" data-poster="assets/consultoria/matheus-loop-poster.webp" data-src="assets/consultoria/matheus-loop" aria-hidden="true" width="720" height="1280"></video>
+        <span class="filme__play mono"><span class="filme__icone" aria-hidden="true">▶</span> Assistir · 0:57</span>
+      </button>
+      <p class="mono legenda">Matheus Santana explica a consultoria — com som e legenda</p>
+    </div>
+    <div class="consultoria__texto">
+      <h2 class="t-xl" id="consultoria-titulo" data-linhas>Consultoria de <em>visagismo</em></h2>
+      <blockquote class="consultoria__citacao">
+        <p>“Um corte que faça sentido pra você. Não o que a moda está dizendo.”</p>
+        <footer class="mono">— Matheus Santana, no vídeo</footer>
+      </blockquote>
+      <p class="consultoria__apoio">Vai além da estética superficial: é transformação de estilo e de autoconfiança.</p>
+      <div class="consultoria__preco">
+        <span class="mono">Investimento</span>
+        <strong>R$ 500</strong>
+        <a class="btn btn--claro" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span>Marque sua consultoria</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- análise facial: linhas se desenham conforme a rolagem; etapas reais tiradas da fala do Matheus -->
+  <div class="analise-sec">
+    <div class="wrap grade analise-sec__grade">
+      <figure class="analise-fig">
+        <picture><source type="image/avif" srcset="assets/consultoria/rosto-480.avif 480w, assets/consultoria/rosto-720.avif 720w" sizes="(min-width: 1024px) 36vw, 92vw"><source type="image/webp" srcset="assets/consultoria/rosto-480.webp 480w, assets/consultoria/rosto-720.webp 720w" sizes="(min-width: 1024px) 36vw, 92vw"><img class="cobre" src="assets/consultoria/rosto-720.jpg" srcset="assets/consultoria/rosto-480.jpg 480w, assets/consultoria/rosto-720.jpg 720w" sizes="(min-width: 1024px) 36vw, 92vw" width="720" height="900" alt="Rosto de cliente de frente, base da leitura visagista" loading="lazy" decoding="async"></picture>
+        <svg class="analise" viewBox="0 0 720 900" aria-hidden="true">
+          <g data-etapa="1">
+            <path class="traco" pathLength="1" d="M418 150V860"/>
+            <path class="traco" pathLength="1" d="M418 282 C512 282 588 318 604 392 C618 452 616 520 604 588 C594 646 572 700 540 742 C504 790 466 826 430 832 C392 826 352 792 316 744 C282 700 256 646 244 588 C230 520 226 452 238 392 C254 318 326 282 418 282Z"/>
+            <text class="analise__rot" x="430" y="172">Eixo facial</text>
           </g>
-          <g class="analise__g" data-etapa="2">
-            <path class="traco traco--fino" pathLength="1" d="M190 290H560"/>
-            <path class="traco traco--fino" pathLength="1" d="M190 362H560"/>
-            <path class="traco traco--fino" pathLength="1" d="M190 440H560"/>
-            <path class="traco traco--fino" pathLength="1" d="M190 536H560"/>
-            <path class="traco traco--fino" pathLength="1" d="M182 290V536M176 290H188M176 362H188M176 440H188M176 536H188"/>
-            <text class="analise__rot" x="196" y="282">1/3</text>
-            <text class="analise__rot" x="196" y="354">1/3</text>
-            <text class="analise__rot" x="196" y="432">1/3</text>
+          <g data-etapa="2">
+            <path class="traco traco--fino" pathLength="1" d="M150 285H690"/>
+            <path class="traco traco--fino" pathLength="1" d="M150 455H690"/>
+            <path class="traco traco--fino" pathLength="1" d="M150 605H690"/>
+            <path class="traco traco--fino" pathLength="1" d="M150 800H690"/>
+            <path class="traco traco--fino" pathLength="1" d="M128 285V800M120 285H136M120 455H136M120 605H136M120 800H136"/>
+            <text class="analise__rot" x="150" y="276">Terço superior</text>
+            <text class="analise__rot" x="150" y="446">Terço médio</text>
+            <text class="analise__rot" x="150" y="596">Terço inferior</text>
           </g>
-          <g class="analise__g" data-etapa="3">
-            <path class="traco traco--fino" pathLength="1" d="M255 200H475V556H255Z M255 420H475 M391 420V556 M391 472H475 M423 420V472"/>
-            <path class="traco traco--ouro" pathLength="1" d="M475 200 A220 220 0 0 0 255 420 A136 136 0 0 0 391 556 A84 84 0 0 0 475 472 A52 52 0 0 0 423 420 A32 32 0 0 0 391 452"/>
-            <text class="analise__rot" x="484" y="214">φ</text>
+          <g data-etapa="3">
+            <path class="traco traco--fino" pathLength="1" d="M250 285H587V830H250Z"/>
+            <path class="traco traco--ouro" pathLength="1" d="M587 285 A337 337 0 0 0 250 622 A208 208 0 0 0 458 830 A129 129 0 0 0 587 701 A80 80 0 0 0 507 622"/>
+            <text class="analise__rot" x="596" y="300">1 : 1,618</text>
           </g>
-          <g class="analise__g" data-etapa="4">
-            <text class="analise__estrela" x="408" y="290">✦</text>
-            <text class="analise__estrela" x="408" y="362">✦</text>
-            <text class="analise__estrela" x="408" y="440">✦</text>
-            <text class="analise__estrela" x="408" y="536">✦</text>
-            <text class="analise__estrela" x="255" y="420">✦</text>
-            <text class="analise__estrela" x="475" y="200">✦</text>
+          <g data-etapa="4">
+            <path class="traco traco--ouro" pathLength="1" d="M596 600 L548 748 L430 832"/>
+            <text class="analise__rot" x="604" y="616">Ângulo mandibular</text>
+            <text class="analise__estrela" x="418" y="455">✦</text>
+            <text class="analise__estrela" x="548" y="748">✦</text>
+            <text class="analise__estrela" x="250" y="285">✦</text>
           </g>
         </svg>
-        <span class="visagismo__contador" aria-hidden="true"><b data-etapa-num>01</b><span>/04</span></span>
+        <figcaption class="mono analise-fig__rot"><span data-etapa-num>01</span> / 04 — leitura visagista</figcaption>
       </figure>
-
       <ol class="etapas">
         <li class="etapa is-ativa" data-etapa="1">
-          <span class="etapa__num">01</span>
-          <div><h3>Leitura do rosto</h3><p>Formato, proporções, linhas e traços. Medimos antes de cortar.</p></div>
+          <p class="mono etapa__num">01 — Testes e respostas</p>
+          <h3>O ponto de partida é você</h3>
+          <p>Você responde aos testes e é a partir das suas respostas que o projeto começa: rotina, profissão e o que você quer transmitir.</p>
         </li>
         <li class="etapa" data-etapa="2">
-          <span class="etapa__num">02</span>
-          <div><h3>Estilo de vida e personalidade</h3><p>Sua rotina, sua profissão e o que você quer transmitir. A imagem precisa caber na sua vida.</p></div>
+          <p class="mono etapa__num">02 — Leitura do rosto</p>
+          <h3>Formato, linhas e terços</h3>
+          <p>Um rosto mais retangular e marcado pede uma solução; um rosto mais ovalado, outra. O rosto ajuda na escolha do corte.</p>
         </li>
         <li class="etapa" data-etapa="3">
-          <span class="etapa__num">03</span>
-          <div><h3>Proposta de imagem</h3><p>Um projeto visual feito para você: corte, barba e acabamento em harmonia com o rosto.</p></div>
+          <p class="mono etapa__num">03 — Projeto de imagem</p>
+          <h3>Você vê antes de cortar</h3>
+          <p>Corte, textura e barba planejados para o seu rosto, com simulações do resultado no projeto.</p>
         </li>
         <li class="etapa" data-etapa="4">
-          <span class="etapa__num">04</span>
-          <div><h3>Execução</h3><p>Técnica precisa para transformar o projeto em resultado, com orientação para manter em casa.</p></div>
+          <p class="mono etapa__num">04 — Execução</p>
+          <h3>O corte segue o projeto</h3>
+          <p>O que fica curto, o que ganha volume, o que mantém comprimento. Cada decisão tem motivo.</p>
         </li>
       </ol>
     </div>
   </div>
 </section>
 
-<!-- 5. CARTA DE SERVIÇOS -->
-<section class="carta secao-clara" id="servicos" aria-labelledby="carta-titulo">
-  <div class="wrap">
-    <div class="cab cab--escuro"><span class="cab__idx">(02)</span><span class="cab__rot">Carta de serviços</span></div>
-    <div class="carta__topo">
-      <h2 class="t-xl" id="carta-titulo" data-split>Serviços <em>sob&nbsp;medida</em></h2>
-      <p class="carta__apoio">Do corte de rotina à consultoria completa. Todos os serviços são agendados pelo App Shave.</p>
-    </div>
-    <div class="carta__colunas">
-      <div class="carta__grupo">
-        <h3 class="carta__grupo-titulo"><span>Rituais de Cuidado</span><small>a partir de R$ 45</small></h3>
-        <ul class="carta__lista">
-          <li class="servico" data-img="servico-corte">
-            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-corte-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-corte-mini-160.webp"><img src="assets/fotos/opt/servico-corte-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Corte de Cabelo Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco">R$ 50</span></a>
-            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-corte-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-corte-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-corte-480.jpg" srcset="assets/fotos/opt/servico-corte-480.jpg 480w" sizes="90vw" width="480" height="640" alt="Corte com tesoura e pente na nuca" loading="lazy" decoding="async" data-foto="servico-corte"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar corte</span></a></div>
-          </li>
-          <li class="servico" data-img="servico-barboterapia">
-            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-barboterapia-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-barboterapia-mini-160.webp"><img src="assets/fotos/opt/servico-barboterapia-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Barboterapia Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco">R$ 50</span></a>
-            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-barboterapia-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-barboterapia-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-barboterapia-480.jpg" srcset="assets/fotos/opt/servico-barboterapia-480.jpg 480w" sizes="90vw" width="480" height="640" alt="Barboterapia com cliente reclinado" loading="lazy" decoding="async" data-foto="servico-barboterapia"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar barboterapia</span></a></div>
-          </li>
-          <li class="servico" data-img="servico-hidratacao">
-            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-hidratacao-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-hidratacao-mini-160.webp"><img src="assets/fotos/opt/servico-hidratacao-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Hidratação Capilar Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco">R$ 45</span></a>
-            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-hidratacao-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-hidratacao-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-hidratacao-480.jpg" srcset="assets/fotos/opt/servico-hidratacao-480.jpg 480w" sizes="90vw" width="480" height="413" alt="Bancada de produtos e lavatório da Shave St. Anne" loading="lazy" decoding="async" data-foto="servico-hidratacao"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar hidratação</span></a></div>
-          </li>
-          <li class="servico" data-img="servico-selagem">
-            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-selagem-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-selagem-mini-160.webp"><img src="assets/fotos/opt/servico-selagem-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Selagem Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco">R$ 85</span></a>
-            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-selagem-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-selagem-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-selagem-480.jpg" srcset="assets/fotos/opt/servico-selagem-480.jpg 480w" sizes="90vw" width="480" height="640" alt="Finalização com secador" loading="lazy" decoding="async" data-foto="servico-selagem"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar selagem</span></a></div>
-          </li>
-        </ul>
-      </div>
-      <div class="carta__grupo">
-        <h3 class="carta__grupo-titulo"><span>Experiências Signature</span><small>atendimento visagista</small></h3>
-        <ul class="carta__lista">
-          <li class="servico" data-img="consultoria-02">
-            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/consultoria-02-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/consultoria-02-mini-160.webp"><img src="assets/fotos/opt/consultoria-02-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Consultoria de Visagismo Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco">R$ 500</span></a>
-            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/consultoria-02-480.avif 480w, assets/fotos/opt/consultoria-02-720.avif 720w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/consultoria-02-480.webp 480w, assets/fotos/opt/consultoria-02-720.webp 720w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/consultoria-02-720.jpg" srcset="assets/fotos/opt/consultoria-02-480.jpg 480w, assets/fotos/opt/consultoria-02-720.jpg 720w" sizes="90vw" width="720" height="1280" alt="Análise de cores durante a consultoria de visagismo" loading="lazy" decoding="async" data-foto="consultoria-02"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar consultoria</span></a></div>
-          </li>
-          <li class="servico" data-img="servico-corte-barba">
-            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-corte-barba-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-corte-barba-mini-160.webp"><img src="assets/fotos/opt/servico-corte-barba-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Corte e Barba Visagista</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco">R$ 300</span></a>
-            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-corte-barba-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-corte-barba-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-corte-barba-480.jpg" srcset="assets/fotos/opt/servico-corte-barba-480.jpg 480w" sizes="90vw" width="480" height="640" alt="Acabamento de barba com tesoura e pente" loading="lazy" decoding="async" data-foto="servico-corte-barba"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar corte e barba</span></a></div>
-          </li>
-          <li class="servico" data-img="servico-micropigmentacao">
-            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-micropigmentacao-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-micropigmentacao-mini-160.webp"><img src="assets/fotos/opt/servico-micropigmentacao-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Micropigmentação Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco">R$ 400</span></a>
-            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-micropigmentacao-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-micropigmentacao-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-micropigmentacao-480.jpg" srcset="assets/fotos/opt/servico-micropigmentacao-480.jpg 480w" sizes="90vw" width="480" height="640" alt="Detalhe de acabamento de precisão" loading="lazy" decoding="async" data-foto="servico-micropigmentacao"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar micropigmentação</span></a></div>
-          </li>
-          <li class="servico" data-img="servico-preenchimento">
-            <a class="servico__linha" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span class="servico__mini" aria-hidden="true"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-preenchimento-mini-160.avif"><source type="image/webp" srcset="assets/fotos/opt/servico-preenchimento-mini-160.webp"><img src="assets/fotos/opt/servico-preenchimento-mini-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></span><span class="servico__nome">Preenchimento de Barba Shave</span><span class="servico__pontos" aria-hidden="true"></span><span class="servico__preco">R$ 300</span></a>
-            <div class="servico__gaveta"><picture><source type="image/avif" srcset="assets/fotos/opt/servico-preenchimento-480.avif 480w" sizes="90vw"><source type="image/webp" srcset="assets/fotos/opt/servico-preenchimento-480.webp 480w" sizes="90vw"><img class="cobre" src="assets/fotos/opt/servico-preenchimento-480.jpg" srcset="assets/fotos/opt/servico-preenchimento-480.jpg 480w" sizes="90vw" width="480" height="640" alt="Barba sendo desenhada com máquina" loading="lazy" decoding="async" data-foto="servico-preenchimento"></picture><a class="btn btn--escuro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener"><span>Agendar preenchimento</span></a></div>
-          </li>
-        </ul>
-      </div>
-    </div>
-    <div class="carta__cta">
-      <a class="btn btn--escuro" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-magnetic data-cursor="Agendar"><span>Ver horários no App Shave</span></a>
-    </div>
-  </div>
-  <div class="carta__flutuante" aria-hidden="true"><div class="carta__flutuante-inner"></div></div>
-</section>
-
-<!-- 6. CONSULTORIA DE VISAGISMO — convite -->
-<section class="consultoria" id="consultoria" aria-labelledby="consultoria-titulo">
-  <div class="wrap">
-    <div class="cab"><span class="cab__idx">(03)</span><span class="cab__rot">Experiência Signature</span></div>
-    <div class="consultoria__grade">
-      <div class="convite" data-sobe>
-        <span class="convite__canto convite__canto--a" aria-hidden="true">✦</span>
-        <span class="convite__canto convite__canto--b" aria-hidden="true">✦</span>
-        <p class="convite__rot">Convite</p>
-        <h2 class="t-lg" id="consultoria-titulo" data-split>Consultoria de <em>Visagismo</em></h2>
-        <p class="convite__texto">Um encontro dedicado à sua imagem. Analisamos rosto, estilo e rotina para desenhar um visual que traduza quem você é.</p>
-        <p class="convite__texto">Vai além da estética superficial: é transformação de estilo e de autoconfiança.</p>
-        <div class="convite__preco"><span>Investimento</span><strong>R$ 500</strong></div>
-        <div class="convite__assinatura">
-          <span class="convite__nome">Matheus Santana</span>
-          <span class="convite__cargo">Estrategista de Imagem · Fundador</span>
-        </div>
-        <a class="btn btn--escuro" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-magnetic data-cursor="Agendar"><span>Marque sua consultoria</span></a>
-      </div>
-      <div class="consultoria__fotos">
-        <figure class="consultoria__foto consultoria__foto--a" data-revela>
-          <picture><source type="image/avif" srcset="assets/fotos/opt/consultoria-01-480.avif 480w, assets/fotos/opt/consultoria-01-720.avif 720w" sizes="(min-width: 1024px) 30vw, 76vw"><source type="image/webp" srcset="assets/fotos/opt/consultoria-01-480.webp 480w, assets/fotos/opt/consultoria-01-720.webp 720w" sizes="(min-width: 1024px) 30vw, 76vw"><img class="cobre" src="assets/fotos/opt/consultoria-01-720.jpg" srcset="assets/fotos/opt/consultoria-01-480.jpg 480w, assets/fotos/opt/consultoria-01-720.jpg 720w" sizes="(min-width: 1024px) 30vw, 76vw" width="720" height="900" alt="Tablet com o projeto de imagem visagista do cliente, mostrando simulações de corte" loading="lazy" decoding="async" data-foto="consultoria-01"></picture>
-        </figure>
-        <figure class="consultoria__foto consultoria__foto--b" data-revela>
-          <picture><source type="image/avif" srcset="assets/fotos/opt/consultoria-02-480.avif 480w, assets/fotos/opt/consultoria-02-720.avif 720w" sizes="(min-width: 1024px) 18vw, 46vw"><source type="image/webp" srcset="assets/fotos/opt/consultoria-02-480.webp 480w, assets/fotos/opt/consultoria-02-720.webp 720w" sizes="(min-width: 1024px) 18vw, 46vw"><img class="cobre" src="assets/fotos/opt/consultoria-02-720.jpg" srcset="assets/fotos/opt/consultoria-02-480.jpg 480w, assets/fotos/opt/consultoria-02-720.jpg 720w" sizes="(min-width: 1024px) 18vw, 46vw" width="720" height="1280" alt="Matheus Santana fazendo análise de cores com disco de tons atrás do cliente" loading="lazy" decoding="async" data-foto="consultoria-02"></picture>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. ANTES & DEPOIS -->
+<!-- 04 ANTES & DEPOIS -->
 <section class="ad" id="antes-depois" aria-labelledby="ad-titulo">
-  <div class="wrap">
-    <div class="cab"><span class="cab__idx">(04)</span><span class="cab__rot">Resultados reais</span></div>
-    <div class="ad__palco">
-      <div class="ad__texto">
-        <h2 class="t-xl" id="ad-titulo" data-split>Antes &amp; <em>depois</em></h2>
-        <p class="ad__apoio">Arraste a linha para comparar. Clientes reais, fotografados na barbearia.</p>
-        <div class="ad__abas" role="tablist" aria-label="Casos de antes e depois">
-          <button class="ad__aba is-ativa" role="tab" aria-selected="true" data-caso="1"><span>01</span></button>
-          <button class="ad__aba" role="tab" aria-selected="false" data-caso="2"><span>02</span></button>
-          <button class="ad__aba" role="tab" aria-selected="false" data-caso="3"><span>03</span></button>
-        </div>
-      </div>
-      <div class="comparador" data-comparador data-cursor="Arrastar" style="--pos:50%">
-        <div class="comparador__camada comparador__camada--antes">
-          <picture><source type="image/avif" srcset="assets/fotos/opt/antes-01-480.avif 480w, assets/fotos/opt/antes-01-720.avif 720w" sizes="(min-width: 1024px) 38vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/antes-01-480.webp 480w, assets/fotos/opt/antes-01-720.webp 720w" sizes="(min-width: 1024px) 38vw, 92vw"><img class="cobre" src="assets/fotos/opt/antes-01-720.jpg" srcset="assets/fotos/opt/antes-01-480.jpg 480w, assets/fotos/opt/antes-01-720.jpg 720w" sizes="(min-width: 1024px) 38vw, 92vw" width="720" height="960" alt="Antes: cliente com cabelo longo, de perfil" loading="lazy" decoding="async" data-foto="antes-01"></picture>
-        </div>
-        <div class="comparador__camada comparador__camada--depois">
-          <picture><source type="image/avif" srcset="assets/fotos/opt/depois-01-480.avif 480w, assets/fotos/opt/depois-01-720.avif 720w" sizes="(min-width: 1024px) 38vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/depois-01-480.webp 480w, assets/fotos/opt/depois-01-720.webp 720w" sizes="(min-width: 1024px) 38vw, 92vw"><img class="cobre" src="assets/fotos/opt/depois-01-720.jpg" srcset="assets/fotos/opt/depois-01-480.jpg 480w, assets/fotos/opt/depois-01-720.jpg 720w" sizes="(min-width: 1024px) 38vw, 92vw" width="720" height="960" alt="Depois: o mesmo cliente com corte visagista curto e estruturado" loading="lazy" decoding="async" data-foto="depois-01"></picture>
-        </div>
-        <div class="comparador__alca" role="slider" tabindex="0" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% depois">
-          <span class="comparador__linha"></span>
-          <span class="comparador__botao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-        </div>
-        <span class="comparador__rot comparador__rot--antes" aria-hidden="true">Antes</span>
-        <span class="comparador__rot comparador__rot--depois" aria-hidden="true">Depois</span>
-      </div>
-    </div>
+  <div class="wrap grade ad__cabeca">
+    <p class="rot mono"><span>04</span> Resultados reais</p>
+    <h2 class="t-xl" id="ad-titulo" data-linhas>Antes &amp; <em>depois</em></h2>
+    <p class="ad__apoio">Clientes reais, fotografados na barbearia. Role para ver o primeiro caso.</p>
   </div>
-  <!-- Imagens dos casos (o JS troca as camadas). Para adicionar um caso: copie um <template> e um botão acima. -->
-  <template data-caso-tpl="1">
-    <picture><source type="image/avif" srcset="assets/fotos/opt/antes-01-480.avif 480w, assets/fotos/opt/antes-01-720.avif 720w" sizes="(min-width: 1024px) 38vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/antes-01-480.webp 480w, assets/fotos/opt/antes-01-720.webp 720w" sizes="(min-width: 1024px) 38vw, 92vw"><img class="cobre" src="assets/fotos/opt/antes-01-720.jpg" srcset="assets/fotos/opt/antes-01-480.jpg 480w, assets/fotos/opt/antes-01-720.jpg 720w" sizes="(min-width: 1024px) 38vw, 92vw" width="720" height="960" alt="Antes: cliente com cabelo longo, de perfil" loading="lazy" decoding="async" data-foto="antes-01"></picture>
-    <picture><source type="image/avif" srcset="assets/fotos/opt/depois-01-480.avif 480w, assets/fotos/opt/depois-01-720.avif 720w" sizes="(min-width: 1024px) 38vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/depois-01-480.webp 480w, assets/fotos/opt/depois-01-720.webp 720w" sizes="(min-width: 1024px) 38vw, 92vw"><img class="cobre" src="assets/fotos/opt/depois-01-720.jpg" srcset="assets/fotos/opt/depois-01-480.jpg 480w, assets/fotos/opt/depois-01-720.jpg 720w" sizes="(min-width: 1024px) 38vw, 92vw" width="720" height="960" alt="Depois: o mesmo cliente com corte visagista curto e estruturado" loading="lazy" decoding="async" data-foto="depois-01"></picture>
-  </template>
-  <template data-caso-tpl="2">
-    <picture><source type="image/avif" srcset="assets/fotos/opt/antes-02-480.avif 480w, assets/fotos/opt/antes-02-720.avif 720w" sizes="(min-width: 1024px) 38vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/antes-02-480.webp 480w, assets/fotos/opt/antes-02-720.webp 720w" sizes="(min-width: 1024px) 38vw, 92vw"><img class="cobre" src="assets/fotos/opt/antes-02-720.jpg" srcset="assets/fotos/opt/antes-02-480.jpg 480w, assets/fotos/opt/antes-02-720.jpg 720w" sizes="(min-width: 1024px) 38vw, 92vw" width="720" height="960" alt="Antes: cliente com cabelo ondulado e volumoso" loading="lazy" decoding="async" data-foto="antes-02"></picture>
-    <picture><source type="image/avif" srcset="assets/fotos/opt/depois-02-480.avif 480w, assets/fotos/opt/depois-02-720.avif 720w" sizes="(min-width: 1024px) 38vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/depois-02-480.webp 480w, assets/fotos/opt/depois-02-720.webp 720w" sizes="(min-width: 1024px) 38vw, 92vw"><img class="cobre" src="assets/fotos/opt/depois-02-720.jpg" srcset="assets/fotos/opt/depois-02-480.jpg 480w, assets/fotos/opt/depois-02-720.jpg 720w" sizes="(min-width: 1024px) 38vw, 92vw" width="720" height="960" alt="Depois: ondas com direção e volume controlado" loading="lazy" decoding="async" data-foto="depois-02"></picture>
-  </template>
-  <template data-caso-tpl="3">
-    <picture><source type="image/avif" srcset="assets/fotos/opt/antes-03-480.avif 480w, assets/fotos/opt/antes-03-720.avif 720w" sizes="(min-width: 1024px) 38vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/antes-03-480.webp 480w, assets/fotos/opt/antes-03-720.webp 720w" sizes="(min-width: 1024px) 38vw, 92vw"><img class="cobre" src="assets/fotos/opt/antes-03-720.jpg" srcset="assets/fotos/opt/antes-03-480.jpg 480w, assets/fotos/opt/antes-03-720.jpg 720w" sizes="(min-width: 1024px) 38vw, 92vw" width="720" height="960" alt="Antes: cliente sentado na cadeira antes do corte" loading="lazy" decoding="async" data-foto="antes-03"></picture>
-    <picture><source type="image/avif" srcset="assets/fotos/opt/depois-03-480.avif 480w, assets/fotos/opt/depois-03-720.avif 720w" sizes="(min-width: 1024px) 38vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/depois-03-480.webp 480w, assets/fotos/opt/depois-03-720.webp 720w" sizes="(min-width: 1024px) 38vw, 92vw"><img class="cobre" src="assets/fotos/opt/depois-03-720.jpg" srcset="assets/fotos/opt/depois-03-480.jpg 480w, assets/fotos/opt/depois-03-720.jpg 720w" sizes="(min-width: 1024px) 38vw, 92vw" width="720" height="960" alt="Depois: o mesmo cliente com o corte finalizado" loading="lazy" decoding="async" data-foto="depois-03"></picture>
-  </template>
-</section>
-
-<!-- 8. GALERIA DE TRABALHOS -->
-<section class="galeria" id="trabalhos" aria-labelledby="galeria-titulo">
-  <div class="galeria__pin">
-    <div class="wrap galeria__cabeca">
-      <div class="cab"><span class="cab__idx">(05)</span><span class="cab__rot">Portfólio</span></div>
-      <h2 class="t-xl" id="galeria-titulo" data-split>Galeria de <em>trabalhos</em></h2>
-    </div>
-    <div class="galeria__janela">
-      <ul class="galeria__trilho">
-        <li class="peca peca--alta"><button class="peca__botao" type="button" data-lightbox="trabalho-01" data-cursor="Ver" aria-label="Ampliar foto: corte com textura e degradê"><picture><source type="image/avif" srcset="assets/fotos/opt/trabalho-01-480.avif 480w, assets/fotos/opt/trabalho-01-720.avif 720w" sizes="(min-width: 1024px) 30vw, 72vw"><source type="image/webp" srcset="assets/fotos/opt/trabalho-01-480.webp 480w, assets/fotos/opt/trabalho-01-720.webp 720w" sizes="(min-width: 1024px) 30vw, 72vw"><img class="peca__img" src="assets/fotos/opt/trabalho-01-720.jpg" srcset="assets/fotos/opt/trabalho-01-480.jpg 480w, assets/fotos/opt/trabalho-01-720.jpg 720w" sizes="(min-width: 1024px) 30vw, 72vw" width="720" height="1280" alt="Corte com textura e degradê, cliente de perfil diante da espiral áurea" loading="lazy" decoding="async" data-foto="trabalho-01"></picture></button></li>
-        <li class="peca peca--media peca--quadrada"><button class="peca__botao" type="button" data-lightbox="ambiente-01" data-cursor="Ver" aria-label="Ampliar foto: salão da Shave St. Anne"><picture><source type="image/avif" srcset="assets/fotos/opt/ambiente-01-960.avif 960w, assets/fotos/opt/ambiente-01-1600.avif 1600w" sizes="(min-width: 1024px) 46vw, 72vw"><source type="image/webp" srcset="assets/fotos/opt/ambiente-01-960.webp 960w, assets/fotos/opt/ambiente-01-1600.webp 1600w" sizes="(min-width: 1024px) 46vw, 72vw"><img class="peca__img" src="assets/fotos/opt/ambiente-01-1600.jpg" srcset="assets/fotos/opt/ambiente-01-960.jpg 960w, assets/fotos/opt/ambiente-01-1600.jpg 1600w" sizes="(min-width: 1024px) 46vw, 72vw" width="1600" height="1600" alt="Salão da Shave St. Anne com cadeiras, espelhos iluminados e piso polido" loading="lazy" decoding="async" data-foto="ambiente-01"></picture></button></li>
-        <li class="peca peca--baixa"><button class="peca__botao" type="button" data-lightbox="trabalho-02" data-cursor="Ver" aria-label="Ampliar foto: ondas com volume"><picture><source type="image/avif" srcset="assets/fotos/opt/trabalho-02-480.avif 480w, assets/fotos/opt/trabalho-02-720.avif 720w" sizes="(min-width: 1024px) 24vw, 72vw"><source type="image/webp" srcset="assets/fotos/opt/trabalho-02-480.webp 480w, assets/fotos/opt/trabalho-02-720.webp 720w" sizes="(min-width: 1024px) 24vw, 72vw"><img class="peca__img" src="assets/fotos/opt/trabalho-02-720.jpg" srcset="assets/fotos/opt/trabalho-02-480.jpg 480w, assets/fotos/opt/trabalho-02-720.jpg 720w" sizes="(min-width: 1024px) 24vw, 72vw" width="720" height="1280" alt="Cabelo ondulado com volume e direção" loading="lazy" decoding="async" data-foto="trabalho-02"></picture></button></li>
-        <li class="peca peca--alta"><button class="peca__botao" type="button" data-lightbox="trabalho-03" data-cursor="Ver" aria-label="Ampliar foto: penteado clássico com volume"><picture><source type="image/avif" srcset="assets/fotos/opt/trabalho-03-480.avif 480w, assets/fotos/opt/trabalho-03-720.avif 720w" sizes="(min-width: 1024px) 30vw, 72vw"><source type="image/webp" srcset="assets/fotos/opt/trabalho-03-480.webp 480w, assets/fotos/opt/trabalho-03-720.webp 720w" sizes="(min-width: 1024px) 30vw, 72vw"><img class="peca__img" src="assets/fotos/opt/trabalho-03-720.jpg" srcset="assets/fotos/opt/trabalho-03-480.jpg 480w, assets/fotos/opt/trabalho-03-720.jpg 720w" sizes="(min-width: 1024px) 30vw, 72vw" width="720" height="1280" alt="Penteado clássico com volume, cliente de perfil" loading="lazy" decoding="async" data-foto="trabalho-03"></picture></button></li>
-        <li class="peca peca--media"><button class="peca__botao" type="button" data-lightbox="trabalho-04" data-cursor="Ver" aria-label="Ampliar foto: cabelo médio e barba"><picture><source type="image/avif" srcset="assets/fotos/opt/trabalho-04-480.avif 480w, assets/fotos/opt/trabalho-04-720.avif 720w" sizes="(min-width: 1024px) 26vw, 72vw"><source type="image/webp" srcset="assets/fotos/opt/trabalho-04-480.webp 480w, assets/fotos/opt/trabalho-04-720.webp 720w" sizes="(min-width: 1024px) 26vw, 72vw"><img class="peca__img" src="assets/fotos/opt/trabalho-04-720.jpg" srcset="assets/fotos/opt/trabalho-04-480.jpg 480w, assets/fotos/opt/trabalho-04-720.jpg 720w" sizes="(min-width: 1024px) 26vw, 72vw" width="720" height="1280" alt="Cabelo médio penteado para trás com barba alinhada" loading="lazy" decoding="async" data-foto="trabalho-04"></picture></button></li>
-        <li class="peca peca--alta"><button class="peca__botao" type="button" data-lightbox="ambiente-02" data-cursor="Ver" aria-label="Ampliar foto: fachada com o letreiro St. Anne"><picture><source type="image/avif" srcset="assets/fotos/opt/ambiente-02-480.avif 480w, assets/fotos/opt/ambiente-02-720.avif 720w" sizes="(min-width: 1024px) 30vw, 72vw"><source type="image/webp" srcset="assets/fotos/opt/ambiente-02-480.webp 480w, assets/fotos/opt/ambiente-02-720.webp 720w" sizes="(min-width: 1024px) 30vw, 72vw"><img class="peca__img" src="assets/fotos/opt/ambiente-02-720.jpg" srcset="assets/fotos/opt/ambiente-02-480.jpg 480w, assets/fotos/opt/ambiente-02-720.jpg 720w" sizes="(min-width: 1024px) 30vw, 72vw" width="720" height="1280" alt="Fachada da Shave St. Anne com o letreiro iluminado em verde" loading="lazy" decoding="async" data-foto="ambiente-02"></picture></button></li>
-        <li class="peca peca--baixa"><button class="peca__botao" type="button" data-lightbox="trabalho-05" data-cursor="Ver" aria-label="Ampliar foto: corte social com barba"><picture><source type="image/avif" srcset="assets/fotos/opt/trabalho-05-480.avif 480w, assets/fotos/opt/trabalho-05-720.avif 720w" sizes="(min-width: 1024px) 24vw, 72vw"><source type="image/webp" srcset="assets/fotos/opt/trabalho-05-480.webp 480w, assets/fotos/opt/trabalho-05-720.webp 720w" sizes="(min-width: 1024px) 24vw, 72vw"><img class="peca__img" src="assets/fotos/opt/trabalho-05-720.jpg" srcset="assets/fotos/opt/trabalho-05-480.jpg 480w, assets/fotos/opt/trabalho-05-720.jpg 720w" sizes="(min-width: 1024px) 24vw, 72vw" width="720" height="1280" alt="Corte social com barba, cliente sentado junto à janela" loading="lazy" decoding="async" data-foto="trabalho-05"></picture></button></li>
-        <li class="peca peca--media"><button class="peca__botao" type="button" data-lightbox="trabalho-07" data-cursor="Ver" aria-label="Ampliar foto: corte executivo"><picture><source type="image/avif" srcset="assets/fotos/opt/trabalho-07-480.avif 480w, assets/fotos/opt/trabalho-07-720.avif 720w" sizes="(min-width: 1024px) 26vw, 72vw"><source type="image/webp" srcset="assets/fotos/opt/trabalho-07-480.webp 480w, assets/fotos/opt/trabalho-07-720.webp 720w" sizes="(min-width: 1024px) 26vw, 72vw"><img class="peca__img" src="assets/fotos/opt/trabalho-07-720.jpg" srcset="assets/fotos/opt/trabalho-07-480.jpg 480w, assets/fotos/opt/trabalho-07-720.jpg 720w" sizes="(min-width: 1024px) 26vw, 72vw" width="720" height="1280" alt="Corte executivo com barba curta, cliente de perfil" loading="lazy" decoding="async" data-foto="trabalho-07"></picture></button></li>
-        <li class="peca peca--alta"><button class="peca__botao" type="button" data-lightbox="trabalho-08" data-cursor="Ver" aria-label="Ampliar foto: finalização com secador"><picture><source type="image/avif" srcset="assets/fotos/opt/trabalho-08-480.avif 480w, assets/fotos/opt/trabalho-08-720.avif 720w" sizes="(min-width: 1024px) 30vw, 72vw"><source type="image/webp" srcset="assets/fotos/opt/trabalho-08-480.webp 480w, assets/fotos/opt/trabalho-08-720.webp 720w" sizes="(min-width: 1024px) 30vw, 72vw"><img class="peca__img" src="assets/fotos/opt/trabalho-08-720.jpg" srcset="assets/fotos/opt/trabalho-08-480.jpg 480w, assets/fotos/opt/trabalho-08-720.jpg 720w" sizes="(min-width: 1024px) 30vw, 72vw" width="720" height="1280" alt="Cliente de camisa branca durante a finalização com secador" loading="lazy" decoding="async" data-foto="trabalho-08"></picture></button></li>
-        <li class="peca peca--baixa"><button class="peca__botao" type="button" data-lightbox="trabalho-09" data-cursor="Ver" aria-label="Ampliar foto: nuca com degradê"><picture><source type="image/avif" srcset="assets/fotos/opt/trabalho-09-480.avif 480w, assets/fotos/opt/trabalho-09-720.avif 720w" sizes="(min-width: 1024px) 24vw, 72vw"><source type="image/webp" srcset="assets/fotos/opt/trabalho-09-480.webp 480w, assets/fotos/opt/trabalho-09-720.webp 720w" sizes="(min-width: 1024px) 24vw, 72vw"><img class="peca__img" src="assets/fotos/opt/trabalho-09-720.jpg" srcset="assets/fotos/opt/trabalho-09-480.jpg 480w, assets/fotos/opt/trabalho-09-720.jpg 720w" sizes="(min-width: 1024px) 24vw, 72vw" width="720" height="1280" alt="Nuca com degradê e textura no topo" loading="lazy" decoding="async" data-foto="trabalho-09"></picture></button></li>
-        <li class="peca peca--media"><button class="peca__botao" type="button" data-lightbox="ambiente-04" data-cursor="Ver" aria-label="Ampliar foto: recepção e lounge"><picture><source type="image/avif" srcset="assets/fotos/opt/ambiente-04-480.avif 480w, assets/fotos/opt/ambiente-04-720.avif 720w" sizes="(min-width: 1024px) 26vw, 72vw"><source type="image/webp" srcset="assets/fotos/opt/ambiente-04-480.webp 480w, assets/fotos/opt/ambiente-04-720.webp 720w" sizes="(min-width: 1024px) 26vw, 72vw"><img class="peca__img" src="assets/fotos/opt/ambiente-04-720.jpg" srcset="assets/fotos/opt/ambiente-04-480.jpg 480w, assets/fotos/opt/ambiente-04-720.jpg 720w" sizes="(min-width: 1024px) 26vw, 72vw" width="720" height="1280" alt="Recepção e lounge com poltrona e iluminação linear no teto" loading="lazy" decoding="async" data-foto="ambiente-04"></picture></button></li>
-        <li class="peca peca--alta"><button class="peca__botao" type="button" data-lightbox="trabalho-06" data-cursor="Ver" aria-label="Ampliar foto: acabamento de barba"><picture><source type="image/avif" srcset="assets/fotos/opt/trabalho-06-480.avif 480w, assets/fotos/opt/trabalho-06-720.avif 720w" sizes="(min-width: 1024px) 30vw, 72vw"><source type="image/webp" srcset="assets/fotos/opt/trabalho-06-480.webp 480w, assets/fotos/opt/trabalho-06-720.webp 720w" sizes="(min-width: 1024px) 30vw, 72vw"><img class="peca__img" src="assets/fotos/opt/trabalho-06-720.jpg" srcset="assets/fotos/opt/trabalho-06-480.jpg 480w, assets/fotos/opt/trabalho-06-720.jpg 720w" sizes="(min-width: 1024px) 30vw, 72vw" width="720" height="1280" alt="Acabamento de barba com máquina" loading="lazy" decoding="async" data-foto="trabalho-06"></picture></button></li>
-      </ul>
-    </div>
-    <div class="wrap galeria__pe">
-      <div class="galeria__barra" aria-hidden="true"><span></span></div>
-      <a class="link-seta" href="https://www.instagram.com/shavestanne.visagismojaragua/" target="_blank" rel="noopener">Mais no Instagram <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- 9. EQUIPE -->
-<section class="equipe" id="equipe" aria-labelledby="equipe-titulo">
-  <div class="wrap">
-    <div class="cab"><span class="cab__idx">(06)</span><span class="cab__rot">Equipe</span></div>
-    <h2 class="t-xl equipe__titulo" id="equipe-titulo" data-split>Quem cuida da <em>sua&nbsp;imagem</em></h2>
-    <article class="fundador">
-      <figure class="fundador__foto" data-revela>
-        <picture><source type="image/avif" srcset="assets/fotos/opt/equipe-matheus-480.avif 480w, assets/fotos/opt/equipe-matheus-720.avif 720w" sizes="(min-width: 1024px) 36vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/equipe-matheus-480.webp 480w, assets/fotos/opt/equipe-matheus-720.webp 720w" sizes="(min-width: 1024px) 36vw, 92vw"><img class="cobre" src="assets/fotos/opt/equipe-matheus-720.jpg" srcset="assets/fotos/opt/equipe-matheus-480.jpg 480w, assets/fotos/opt/equipe-matheus-720.jpg 720w" sizes="(min-width: 1024px) 36vw, 92vw" width="720" height="1060" alt="Matheus Santana, fundador da Shave St. Anne, diante da espiral áurea" loading="lazy" decoding="async" data-foto="equipe-matheus"></picture>
+  <div class="ad__destaque">
+    <div class="wrap">
+      <figure class="varredura" data-varredura>
+        <div class="varredura__camada"><picture><source type="image/avif" srcset="assets/antes-depois/caso-01-antes-600.avif 600w, assets/antes-depois/caso-01-antes-1125.avif 1125w" sizes="(min-width: 1024px) 70vw, 100vw"><source type="image/webp" srcset="assets/antes-depois/caso-01-antes-600.webp 600w, assets/antes-depois/caso-01-antes-1125.webp 1125w" sizes="(min-width: 1024px) 70vw, 100vw"><img class="cobre" src="assets/antes-depois/caso-01-antes-1125.jpg" srcset="assets/antes-depois/caso-01-antes-600.jpg 600w, assets/antes-depois/caso-01-antes-1125.jpg 1125w" sizes="(min-width: 1024px) 70vw, 100vw" width="1125" height="900" alt="Caso 01, antes: cliente de frente com cabelo longo e barba cheia" loading="lazy" decoding="async"></picture></div>
+        <div class="varredura__camada varredura__camada--depois"><picture><source type="image/avif" srcset="assets/antes-depois/caso-01-depois-600.avif 600w, assets/antes-depois/caso-01-depois-1125.avif 1125w" sizes="(min-width: 1024px) 70vw, 100vw"><source type="image/webp" srcset="assets/antes-depois/caso-01-depois-600.webp 600w, assets/antes-depois/caso-01-depois-1125.webp 1125w" sizes="(min-width: 1024px) 70vw, 100vw"><img class="cobre" src="assets/antes-depois/caso-01-depois-1125.jpg" srcset="assets/antes-depois/caso-01-depois-600.jpg 600w, assets/antes-depois/caso-01-depois-1125.jpg 1125w" sizes="(min-width: 1024px) 70vw, 100vw" width="1125" height="900" alt="Caso 01, depois: corte estruturado e barba desenhada" loading="lazy" decoding="async"></picture></div>
+        <div class="varredura__linha" aria-hidden="true"><span class="mono varredura__medida">Depois <b data-varredura-pct>100</b>%</span></div>
+        <span class="varredura__canto varredura__canto--a mono" aria-hidden="true">Antes</span>
+        <span class="varredura__canto varredura__canto--d mono" aria-hidden="true">Depois</span>
+        <figcaption class="mono legenda">Caso 01 — corte e barba</figcaption>
       </figure>
-      <div class="fundador__texto">
-        <p class="fundador__cargo">Fundador &amp; Estrategista de Imagem</p>
-        <h3 class="fundador__nome" data-split-chars>Matheus <em>Santana</em></h3>
-        <p>Fundador e CEO da Shave St. Anne, a primeira barbearia da região com foco em visagismo. Une técnica, estética e funcionalidade em um atendimento de alta personalização.</p>
-        <p>Também forma novos profissionais nos Cursos Shave.</p>
-        <a class="link-seta" href="https://www.instagram.com/matheus.visagismo/" target="_blank" rel="noopener">@matheus.visagismo <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="wrap grade ad__mais">
+    <div class="ad__mais-texto">
+      <p class="mono rot rot--sem-linha">Mais casos</p>
+      <p class="ad__apoio">Arraste a linha para comparar.</p>
+      <div class="ad__abas" role="tablist" aria-label="Casos de antes e depois">
+        <button class="ad__aba is-ativa mono" role="tab" aria-selected="true" data-caso="2">02</button>
+        <button class="ad__aba mono" role="tab" aria-selected="false" data-caso="3">03</button>
+        <button class="ad__aba mono" role="tab" aria-selected="false" data-caso="4">04</button>
+        <button class="ad__aba mono" role="tab" aria-selected="false" data-caso="5">05</button>
+        <button class="ad__aba mono" role="tab" aria-selected="false" data-caso="6">06</button>
+        <button class="ad__aba mono" role="tab" aria-selected="false" data-caso="7">07</button>
+      </div>
+    </div>
+    <div class="comparador" data-comparador data-cursor="Arrastar" style="--pos:50%">
+      <div class="comparador__camada comparador__camada--antes"><picture><source type="image/avif" srcset="assets/antes-depois/caso-02-antes-600.avif 600w, assets/antes-depois/caso-02-antes-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-02-antes-600.webp 600w, assets/antes-depois/caso-02-antes-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-02-antes-1125.jpg" srcset="assets/antes-depois/caso-02-antes-600.jpg 600w, assets/antes-depois/caso-02-antes-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="900" alt="Caso 02, antes" loading="lazy" decoding="async"></picture></div>
+      <div class="comparador__camada comparador__camada--depois"><picture><source type="image/avif" srcset="assets/antes-depois/caso-02-depois-600.avif 600w, assets/antes-depois/caso-02-depois-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-02-depois-600.webp 600w, assets/antes-depois/caso-02-depois-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-02-depois-1125.jpg" srcset="assets/antes-depois/caso-02-depois-600.jpg 600w, assets/antes-depois/caso-02-depois-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="900" alt="Caso 02, depois" loading="lazy" decoding="async"></picture></div>
+      <div class="comparador__alca" role="slider" tabindex="0" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% depois">
+        <span class="comparador__linha"></span>
+        <span class="comparador__botao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+      </div>
+      <span class="comparador__rot comparador__rot--antes mono" aria-hidden="true">Antes</span>
+      <span class="comparador__rot comparador__rot--depois mono" aria-hidden="true">Depois</span>
+    </div>
+  </div>
+  <template data-caso-tpl="2"><picture><source type="image/avif" srcset="assets/antes-depois/caso-02-antes-600.avif 600w, assets/antes-depois/caso-02-antes-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-02-antes-600.webp 600w, assets/antes-depois/caso-02-antes-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-02-antes-1125.jpg" srcset="assets/antes-depois/caso-02-antes-600.jpg 600w, assets/antes-depois/caso-02-antes-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="900" alt="Caso 02, antes: cabelo longo" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/antes-depois/caso-02-depois-600.avif 600w, assets/antes-depois/caso-02-depois-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-02-depois-600.webp 600w, assets/antes-depois/caso-02-depois-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-02-depois-1125.jpg" srcset="assets/antes-depois/caso-02-depois-600.jpg 600w, assets/antes-depois/caso-02-depois-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="900" alt="Caso 02, depois: cabelo curto com volume no topo" loading="lazy" decoding="async"></picture></template>
+  <template data-caso-tpl="3"><picture><source type="image/avif" srcset="assets/antes-depois/caso-03-antes-600.avif 600w, assets/antes-depois/caso-03-antes-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-03-antes-600.webp 600w, assets/antes-depois/caso-03-antes-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-03-antes-1125.jpg" srcset="assets/antes-depois/caso-03-antes-600.jpg 600w, assets/antes-depois/caso-03-antes-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="900" alt="Caso 03, antes: barba longa" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/antes-depois/caso-03-depois-600.avif 600w, assets/antes-depois/caso-03-depois-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-03-depois-600.webp 600w, assets/antes-depois/caso-03-depois-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-03-depois-1125.jpg" srcset="assets/antes-depois/caso-03-depois-600.jpg 600w, assets/antes-depois/caso-03-depois-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="900" alt="Caso 03, depois: barba desenhada e corte" loading="lazy" decoding="async"></picture></template>
+  <template data-caso-tpl="4"><picture><source type="image/avif" srcset="assets/antes-depois/caso-04-antes-600.avif 600w, assets/antes-depois/caso-04-antes-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-04-antes-600.webp 600w, assets/antes-depois/caso-04-antes-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-04-antes-1125.jpg" srcset="assets/antes-depois/caso-04-antes-600.jpg 600w, assets/antes-depois/caso-04-antes-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="900" alt="Caso 04, antes: cabelo cacheado volumoso" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/antes-depois/caso-04-depois-600.avif 600w, assets/antes-depois/caso-04-depois-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-04-depois-600.webp 600w, assets/antes-depois/caso-04-depois-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-04-depois-1125.jpg" srcset="assets/antes-depois/caso-04-depois-600.jpg 600w, assets/antes-depois/caso-04-depois-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="900" alt="Caso 04, depois: corte com direção e barba alinhada" loading="lazy" decoding="async"></picture></template>
+  <template data-caso-tpl="5"><picture><source type="image/avif" srcset="assets/antes-depois/caso-05-antes-600.avif 600w, assets/antes-depois/caso-05-antes-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-05-antes-600.webp 600w, assets/antes-depois/caso-05-antes-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-05-antes-1125.jpg" srcset="assets/antes-depois/caso-05-antes-600.jpg 600w, assets/antes-depois/caso-05-antes-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="830" alt="Caso 05, antes: perfil com cabelo volumoso" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/antes-depois/caso-05-depois-600.avif 600w, assets/antes-depois/caso-05-depois-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-05-depois-600.webp 600w, assets/antes-depois/caso-05-depois-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-05-depois-1125.jpg" srcset="assets/antes-depois/caso-05-depois-600.jpg 600w, assets/antes-depois/caso-05-depois-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="830" alt="Caso 05, depois: laterais curtas e barba desenhada" loading="lazy" decoding="async"></picture></template>
+  <template data-caso-tpl="6"><picture><source type="image/avif" srcset="assets/antes-depois/caso-06-antes-600.avif 600w, assets/antes-depois/caso-06-antes-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-06-antes-600.webp 600w, assets/antes-depois/caso-06-antes-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-06-antes-1125.jpg" srcset="assets/antes-depois/caso-06-antes-600.jpg 600w, assets/antes-depois/caso-06-antes-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="900" alt="Caso 06, antes: três-quartos com cabelo longo" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/antes-depois/caso-06-depois-600.avif 600w, assets/antes-depois/caso-06-depois-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-06-depois-600.webp 600w, assets/antes-depois/caso-06-depois-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-06-depois-1125.jpg" srcset="assets/antes-depois/caso-06-depois-600.jpg 600w, assets/antes-depois/caso-06-depois-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="900" alt="Caso 06, depois: penteado para trás e barba curta" loading="lazy" decoding="async"></picture></template>
+  <template data-caso-tpl="7"><picture><source type="image/avif" srcset="assets/antes-depois/caso-07-antes-600.avif 600w, assets/antes-depois/caso-07-antes-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-07-antes-600.webp 600w, assets/antes-depois/caso-07-antes-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-07-antes-1125.jpg" srcset="assets/antes-depois/caso-07-antes-600.jpg 600w, assets/antes-depois/caso-07-antes-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="900" alt="Caso 07, antes: perfil com cabelo e barba longos" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/antes-depois/caso-07-depois-600.avif 600w, assets/antes-depois/caso-07-depois-1125.avif 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><source type="image/webp" srcset="assets/antes-depois/caso-07-depois-600.webp 600w, assets/antes-depois/caso-07-depois-1125.webp 1125w" sizes="(min-width: 1024px) 50vw, 92vw"><img class="cobre" src="assets/antes-depois/caso-07-depois-1125.jpg" srcset="assets/antes-depois/caso-07-depois-600.jpg 600w, assets/antes-depois/caso-07-depois-1125.jpg 1125w" sizes="(min-width: 1024px) 50vw, 92vw" width="1125" height="900" alt="Caso 07, depois: corte estruturado e barba aparada" loading="lazy" decoding="async"></picture></template>
+</section>
+
+<!-- 05 OS 3 BARBEIROS — cada um ocupa a tela [CONFIRMAR especialidades] -->
+<section class="equipe" id="equipe" aria-labelledby="equipe-titulo">
+  <div class="wrap grade equipe__cabeca">
+    <p class="rot mono"><span>05</span> Barbeiros</p>
+    <h2 class="t-xl" id="equipe-titulo" data-linhas>Três mãos,<br><em>um método</em></h2>
+  </div>
+  <div class="barbeiros">
+    <article class="barbeiro" aria-labelledby="b1">
+      <div class="wrap grade barbeiro__grade">
+        <figure class="barbeiro__foto" data-revela><picture><source type="image/avif" srcset="assets/barbeiros/matheus-480.avif 480w, assets/barbeiros/matheus-720.avif 720w" sizes="(min-width: 1024px) 34vw, 86vw"><source type="image/webp" srcset="assets/barbeiros/matheus-480.webp 480w, assets/barbeiros/matheus-720.webp 720w" sizes="(min-width: 1024px) 34vw, 86vw"><img class="cobre" src="assets/barbeiros/matheus-720.jpg" srcset="assets/barbeiros/matheus-480.jpg 480w, assets/barbeiros/matheus-720.jpg 720w" sizes="(min-width: 1024px) 34vw, 86vw" width="720" height="900" alt="Matheus Santana, fundador, explicando a consultoria diante da espiral áurea" loading="lazy" decoding="async"></picture></figure>
+        <div class="barbeiro__filme" aria-hidden="true"><video muted playsinline loop preload="none" data-poster="assets/barbeiros/matheus-loop-poster.webp" data-src="assets/barbeiros/matheus-loop" width="720" height="1280"></video></div>
+        <div class="barbeiro__texto">
+          <p class="mono barbeiro__idx">01 / 03</p>
+          <h3 class="barbeiro__nome" id="b1">Matheus <em>Santana</em></h3>
+          <p class="mono barbeiro__cargo">Fundador · Estrategista de Imagem · Visagismo</p>
+          <p class="barbeiro__bio">Fundador e CEO da Shave St. Anne, a primeira barbearia da região com foco em visagismo. Também forma novos profissionais nos Cursos Shave.</p>
+          <div class="barbeiro__acoes">
+            <a class="btn btn--claro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span>Agendar com Matheus</span></a>
+            <a class="link-seta" href="https://www.instagram.com/matheus.visagismo/" target="_blank" rel="noopener">@matheus.visagismo <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
     </article>
-    <!-- [CONFIRMAR nomes e funções da equipe] -->
-    <ul class="time">
-      <li>
-        <a class="membro" href="https://www.instagram.com/keiti_padilha/" target="_blank" rel="noopener" aria-label="Keiti Padilha no Instagram">
-          <span class="membro__num">01</span>
-          <span class="membro__nome">Keiti Padilha</span>
-          <span class="membro__cargo">[CONFIRMAR função]</span>
-          <span class="membro__ig">@keiti_padilha <span aria-hidden="true">↗</span></span>
-        </a>
-      </li>
-      <li>
-        <a class="membro" href="https://www.instagram.com/andreybarberr_/" target="_blank" rel="noopener" aria-label="Andrey Guterres no Instagram">
-          <span class="membro__num">02</span>
-          <span class="membro__nome">Andrey Guterres</span>
-          <span class="membro__cargo">[CONFIRMAR função]</span>
-          <span class="membro__ig">@andreybarberr_ <span aria-hidden="true">↗</span></span>
-        </a>
-      </li>
-    </ul>
+    <article class="barbeiro" aria-labelledby="b2">
+      <div class="wrap grade barbeiro__grade">
+        <figure class="barbeiro__foto" data-revela><picture><source type="image/avif" srcset="assets/barbeiros/andrey-480.avif 480w, assets/barbeiros/andrey-720.avif 720w" sizes="(min-width: 1024px) 34vw, 86vw"><source type="image/webp" srcset="assets/barbeiros/andrey-480.webp 480w, assets/barbeiros/andrey-720.webp 720w" sizes="(min-width: 1024px) 34vw, 86vw"><img class="cobre" src="assets/barbeiros/andrey-720.jpg" srcset="assets/barbeiros/andrey-480.jpg 480w, assets/barbeiros/andrey-720.jpg 720w" sizes="(min-width: 1024px) 34vw, 86vw" width="720" height="900" alt="Andrey Guterres na barbearia, ao lado de um cliente sorrindo" loading="lazy" decoding="async"></picture></figure>
+        <div class="barbeiro__filme" aria-hidden="true"><video muted playsinline loop preload="none" data-poster="assets/barbeiros/andrey-loop-poster.webp" data-src="assets/barbeiros/andrey-loop" width="720" height="1280"></video></div>
+        <div class="barbeiro__texto">
+          <p class="mono barbeiro__idx">02 / 03</p>
+          <h3 class="barbeiro__nome" id="b2">Andrey <em>Guterres</em></h3>
+          <p class="mono barbeiro__cargo">Barbeiro · [PREENCHER especialidade]</p>
+          <div class="barbeiro__acoes">
+            <a class="btn btn--claro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span>Agendar com Andrey</span></a>
+            <a class="link-seta" href="https://www.instagram.com/andreybarberr_/" target="_blank" rel="noopener">@andreybarberr_ <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="barbeiro" aria-labelledby="b3">
+      <div class="wrap grade barbeiro__grade">
+        <figure class="barbeiro__foto" data-revela><picture><source type="image/avif" srcset="assets/barbeiros/felipe-480.avif 480w, assets/barbeiros/felipe-720.avif 720w" sizes="(min-width: 1024px) 34vw, 86vw"><source type="image/webp" srcset="assets/barbeiros/felipe-480.webp 480w, assets/barbeiros/felipe-720.webp 720w" sizes="(min-width: 1024px) 34vw, 86vw"><img class="cobre" src="assets/barbeiros/felipe-720.jpg" srcset="assets/barbeiros/felipe-480.jpg 480w, assets/barbeiros/felipe-720.jpg 720w" sizes="(min-width: 1024px) 34vw, 86vw" width="720" height="900" alt="Felipe Matos finalizando o cabelo de um cliente diante da parede verde" loading="lazy" decoding="async"></picture></figure>
+        <div class="barbeiro__filme" aria-hidden="true"><video muted playsinline loop preload="none" data-poster="assets/barbeiros/felipe-loop-poster.webp" data-src="assets/barbeiros/felipe-loop" width="720" height="1280"></video></div>
+        <div class="barbeiro__texto">
+          <p class="mono barbeiro__idx">03 / 03</p>
+          <h3 class="barbeiro__nome" id="b3">Felipe <em>Matos</em></h3>
+          <p class="mono barbeiro__cargo">Barbeiro · [PREENCHER especialidade]</p>
+          <div class="barbeiro__acoes">
+            <a class="btn btn--claro btn--pq" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span>Agendar com Felipe</span></a>
+            <a class="link-seta" href="https://www.instagram.com/felipebarber_sc/" target="_blank" rel="noopener">@felipebarber_sc <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
-<!-- 10. LINHA SHAVE -->
+<!-- 06 O ESPAÇO — tour: cada imagem cresce de dentro da anterior -->
+<section class="espaco" id="espaco" aria-labelledby="espaco-titulo">
+  <div class="espaco__palco">
+    <div class="wrap grade espaco__grade">
+      <div class="espaco__texto">
+        <p class="rot mono"><span>06</span> O espaço</p>
+        <h2 class="t-xl" id="espaco-titulo" data-linhas>Sala 8, <em>Barra do Rio Molha</em></h2>
+        <ol class="espaco__legendas mono" aria-hidden="true">
+          <li class="is-ativa">01 / 06 — Jaraguá do Sul, vista aérea</li>
+          <li>02 / 06 — Recepção e Cantinho do Café</li>
+          <li>03 / 06 — Cadeiras e espelhos</li>
+          <li>04 / 06 — Espelhos iluminados</li>
+          <li>05 / 06 — O letreiro St. Anne</li>
+          <li>06 / 06 — Lounge</li>
+        </ol>
+      </div>
+      <div class="espaco__quadros">
+        <figure class="quadro"><video muted playsinline loop preload="none" data-poster="assets/espaco/tour-drone-poster.webp" data-src="assets/espaco/tour-drone" width="720" height="1280" aria-label="Vista aérea de Jaraguá do Sul e do prédio da barbearia"></video><figcaption class="mono quadro__rot">01 / 06 — Jaraguá do Sul, vista aérea</figcaption></figure>
+        <figure class="quadro"><picture><source type="image/avif" srcset="assets/espaco/salao-750.avif 750w, assets/espaco/salao-1125.avif 1125w" sizes="(min-width: 1024px) 40vw, 92vw"><source type="image/webp" srcset="assets/espaco/salao-750.webp 750w, assets/espaco/salao-1125.webp 1125w" sizes="(min-width: 1024px) 40vw, 92vw"><img class="cobre" src="assets/espaco/salao-1125.jpg" srcset="assets/espaco/salao-750.jpg 750w, assets/espaco/salao-1125.jpg 1125w" sizes="(min-width: 1024px) 40vw, 92vw" width="1125" height="2000" alt="Salão da Shave St. Anne com poltronas, recepção, espelhos iluminados e piso polido" loading="lazy" decoding="async"></picture><figcaption class="mono quadro__rot">02 / 06 — Recepção e Cantinho do Café</figcaption></figure>
+        <figure class="quadro"><picture><source type="image/avif" srcset="assets/fotos/opt/ambiente-01-960.avif 960w, assets/fotos/opt/ambiente-01-1600.avif 1600w" sizes="(min-width: 1024px) 40vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/ambiente-01-960.webp 960w, assets/fotos/opt/ambiente-01-1600.webp 1600w" sizes="(min-width: 1024px) 40vw, 92vw"><img class="cobre" src="assets/fotos/opt/ambiente-01-1600.jpg" srcset="assets/fotos/opt/ambiente-01-960.jpg 960w, assets/fotos/opt/ambiente-01-1600.jpg 1600w" sizes="(min-width: 1024px) 40vw, 92vw" width="1600" height="1600" alt="Cadeiras de barbeiro e espelhos com moldura iluminada" loading="lazy" decoding="async"></picture><figcaption class="mono quadro__rot">03 / 06 — Cadeiras e espelhos</figcaption></figure>
+        <figure class="quadro"><video muted playsinline loop preload="none" data-poster="assets/espaco/tour-salao-poster.webp" data-src="assets/espaco/tour-salao" width="720" height="1280" aria-label="Espelhos com moldura iluminada e cadeiras do salão"></video><figcaption class="mono quadro__rot">04 / 06 — Espelhos iluminados</figcaption></figure>
+        <figure class="quadro"><picture><source type="image/avif" srcset="assets/fotos/opt/ambiente-02-480.avif 480w, assets/fotos/opt/ambiente-02-720.avif 720w" sizes="(min-width: 1024px) 40vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/ambiente-02-480.webp 480w, assets/fotos/opt/ambiente-02-720.webp 720w" sizes="(min-width: 1024px) 40vw, 92vw"><img class="cobre" src="assets/fotos/opt/ambiente-02-720.jpg" srcset="assets/fotos/opt/ambiente-02-480.jpg 480w, assets/fotos/opt/ambiente-02-720.jpg 720w" sizes="(min-width: 1024px) 40vw, 92vw" width="720" height="1280" alt="Fachada com o letreiro St. Anne iluminado em verde" loading="lazy" decoding="async"></picture><figcaption class="mono quadro__rot">05 / 06 — O letreiro St. Anne</figcaption></figure>
+        <figure class="quadro"><picture><source type="image/avif" srcset="assets/fotos/opt/ambiente-04-480.avif 480w, assets/fotos/opt/ambiente-04-720.avif 720w" sizes="(min-width: 1024px) 40vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/ambiente-04-480.webp 480w, assets/fotos/opt/ambiente-04-720.webp 720w" sizes="(min-width: 1024px) 40vw, 92vw"><img class="cobre" src="assets/fotos/opt/ambiente-04-720.jpg" srcset="assets/fotos/opt/ambiente-04-480.jpg 480w, assets/fotos/opt/ambiente-04-720.jpg 720w" sizes="(min-width: 1024px) 40vw, 92vw" width="720" height="1280" alt="Lounge com poltrona e iluminação linear no teto" loading="lazy" decoding="async"></picture><figcaption class="mono quadro__rot">06 / 06 — Lounge</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 TRABALHOS EM VÍDEO -->
+<section class="trabalhos" id="trabalhos" aria-labelledby="trabalhos-titulo">
+  <div class="wrap grade trabalhos__cabeca">
+    <p class="rot mono"><span>07</span> Trabalhos em vídeo</p>
+    <h2 class="t-xl" id="trabalhos-titulo" data-linhas>O processo, <em>sem cortes</em></h2>
+  </div>
+  <div class="trabalhos__janela">
+    <ul class="trabalhos__trilho">
+      <li class="clipe clipe--1"><button class="clipe__botao" type="button" data-video="assets/trabalhos/t01" data-cursor="Assistir" aria-label="Assistir: transformação de cabelo longo para penteado estruturado"><video muted playsinline loop preload="none" data-poster="assets/trabalhos/t01-poster.webp" data-src="assets/trabalhos/t01" width="720" height="1280"></video></button><p class="mono clipe__rot">T01 — Transformação</p></li>
+      <li class="clipe clipe--2"><button class="clipe__botao" type="button" data-video="assets/trabalhos/t02" data-cursor="Assistir" aria-label="Assistir: cabelo longo para corte curto"><video muted playsinline loop preload="none" data-poster="assets/trabalhos/t02-poster.webp" data-src="assets/trabalhos/t02" width="720" height="1280"></video></button><p class="mono clipe__rot">T02 — Do longo ao curto</p></li>
+      <li class="clipe clipe--3"><button class="clipe__botao" type="button" data-video="assets/trabalhos/t03" data-cursor="Assistir" aria-label="Assistir: corte diante da espiral áurea"><video muted playsinline loop preload="none" data-poster="assets/trabalhos/t03-poster.webp" data-src="assets/trabalhos/t03" width="720" height="1280"></video></button><p class="mono clipe__rot">T03 — Corte na espiral</p></li>
+      <li class="clipe clipe--4"><button class="clipe__botao" type="button" data-video="assets/trabalhos/t04" data-cursor="Assistir" aria-label="Assistir: barba e acabamento junto à janela"><video muted playsinline loop preload="none" data-poster="assets/trabalhos/t04-poster.webp" data-src="assets/trabalhos/t04" width="720" height="1280"></video></button><p class="mono clipe__rot">T04 — Barba e acabamento</p></li>
+      <li class="clipe clipe--5"><button class="clipe__botao" type="button" data-video="assets/trabalhos/t05" data-cursor="Assistir" aria-label="Assistir: análise de cores com disco de tons"><video muted playsinline loop preload="none" data-poster="assets/trabalhos/t05-poster.webp" data-src="assets/trabalhos/t05" width="720" height="1280"></video></button><p class="mono clipe__rot">T05 — Análise de cores</p></li>
+      <li class="clipe clipe--6"><button class="clipe__botao" type="button" data-video="assets/trabalhos/t06" data-cursor="Assistir" aria-label="Assistir: corte e finalização"><video muted playsinline loop preload="none" data-poster="assets/trabalhos/t06-poster.webp" data-src="assets/trabalhos/t06" width="720" height="1280"></video></button><p class="mono clipe__rot">T06 — Corte e finalização</p></li>
+    </ul>
+  </div>
+  <div class="wrap trabalhos__pe">
+    <a class="link-seta" href="https://www.instagram.com/shavestanne.visagismojaragua/" target="_blank" rel="noopener">Mais no Instagram <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<!-- 08 LINHA SHAVE -->
 <section class="linha secao-salvia" id="linha-shave" aria-labelledby="linha-titulo">
-  <div class="wrap">
-    <div class="cab cab--escuro"><span class="cab__idx">(07)</span><span class="cab__rot">Produtos próprios</span></div>
-    <div class="linha__topo">
-      <h2 class="t-xl" id="linha-titulo" data-split>Linha <em>Shave</em></h2>
+  <div class="wrap grade">
+    <div class="linha__texto">
+      <p class="rot mono"><span>08</span> Produtos próprios</p>
+      <h2 class="t-xl" id="linha-titulo" data-linhas>Linha <em>Shave</em></h2>
       <p class="linha__apoio">Para manter em casa o resultado da cadeira. Peça pelo WhatsApp.</p>
     </div>
     <ul class="produtos">
-      <li class="produto">
+      <li class="produto produto--grande">
         <a class="produto__link" href="https://wa.me/554796459086?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20a%20Cera%20Modeladora%20Shave." target="_blank" rel="noopener" data-cursor="Pedir">
-          <span class="produto__foto" data-tilt3d><picture><source type="image/avif" srcset="assets/fotos/opt/produto-cera-480.avif 480w, assets/fotos/opt/produto-cera-900.avif 900w" sizes="(min-width: 1024px) 22vw, 45vw"><source type="image/webp" srcset="assets/fotos/opt/produto-cera-480.webp 480w, assets/fotos/opt/produto-cera-900.webp 900w" sizes="(min-width: 1024px) 22vw, 45vw"><img class="cobre" src="assets/fotos/opt/produto-cera-900.jpg" srcset="assets/fotos/opt/produto-cera-480.jpg 480w, assets/fotos/opt/produto-cera-900.jpg 900w" sizes="(min-width: 1024px) 22vw, 45vw" width="900" height="900" alt="Potes da Cera Modeladora Shave efeito matte sobre bancada de madeira" loading="lazy" decoding="async" data-foto="produto-cera"></picture></span>
-          <span class="produto__info"><span class="produto__nome">Cera Modeladora</span><span class="produto__preco">R$ 69</span></span>
-          <span class="produto__pedir">Pedir pelo WhatsApp <span aria-hidden="true">→</span></span>
+          <span class="produto__foto"><picture><source type="image/avif" srcset="assets/fotos/opt/produto-cera-480.avif 480w, assets/fotos/opt/produto-cera-900.avif 900w" sizes="(min-width: 1024px) 34vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/produto-cera-480.webp 480w, assets/fotos/opt/produto-cera-900.webp 900w" sizes="(min-width: 1024px) 34vw, 92vw"><img class="cobre" src="assets/fotos/opt/produto-cera-900.jpg" srcset="assets/fotos/opt/produto-cera-480.jpg 480w, assets/fotos/opt/produto-cera-900.jpg 900w" sizes="(min-width: 1024px) 34vw, 92vw" width="900" height="900" alt="Potes da Cera Modeladora Shave efeito matte sobre bancada de madeira" loading="lazy" decoding="async"></picture></span>
+          <span class="produto__info"><span class="produto__nome">Cera Modeladora</span><span class="produto__preco mono">R$ 69</span></span>
+          <span class="produto__pedir mono">Pedir pelo WhatsApp →</span>
         </a>
       </li>
       <li class="produto">
         <a class="produto__link" href="https://wa.me/554796459086?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20o%20%C3%93leo%20de%20Barba%20Shave." target="_blank" rel="noopener" data-cursor="Pedir">
-          <span class="produto__foto" data-tilt3d><picture><source type="image/avif" srcset="assets/fotos/opt/produto-oleo-480.avif 480w, assets/fotos/opt/produto-oleo-900.avif 900w" sizes="(min-width: 1024px) 22vw, 45vw"><source type="image/webp" srcset="assets/fotos/opt/produto-oleo-480.webp 480w, assets/fotos/opt/produto-oleo-900.webp 900w" sizes="(min-width: 1024px) 22vw, 45vw"><img class="cobre" src="assets/fotos/opt/produto-oleo-900.jpg" srcset="assets/fotos/opt/produto-oleo-480.jpg 480w, assets/fotos/opt/produto-oleo-900.jpg 900w" sizes="(min-width: 1024px) 22vw, 45vw" width="900" height="900" alt="Frascos do Óleo de Barba Shave com válvula spray" loading="lazy" decoding="async" data-foto="produto-oleo"></picture></span>
-          <span class="produto__info"><span class="produto__nome">Óleo de Barba</span><span class="produto__preco">R$ 65</span></span>
-          <span class="produto__pedir">Pedir pelo WhatsApp <span aria-hidden="true">→</span></span>
+          <span class="produto__foto"><picture><source type="image/avif" srcset="assets/fotos/opt/produto-oleo-480.avif 480w, assets/fotos/opt/produto-oleo-900.avif 900w" sizes="(min-width: 1024px) 18vw, 45vw"><source type="image/webp" srcset="assets/fotos/opt/produto-oleo-480.webp 480w, assets/fotos/opt/produto-oleo-900.webp 900w" sizes="(min-width: 1024px) 18vw, 45vw"><img class="cobre" src="assets/fotos/opt/produto-oleo-900.jpg" srcset="assets/fotos/opt/produto-oleo-480.jpg 480w, assets/fotos/opt/produto-oleo-900.jpg 900w" sizes="(min-width: 1024px) 18vw, 45vw" width="900" height="900" alt="Frascos do Óleo de Barba Shave com válvula spray" loading="lazy" decoding="async"></picture></span>
+          <span class="produto__info"><span class="produto__nome">Óleo de Barba</span><span class="produto__preco mono">R$ 65</span></span>
+          <span class="produto__pedir mono">Pedir →</span>
         </a>
       </li>
       <li class="produto">
         <a class="produto__link" href="https://wa.me/554796459086?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20o%20Balm%20de%20Barba%20Shave." target="_blank" rel="noopener" data-cursor="Pedir">
-          <span class="produto__foto" data-tilt3d><picture><source type="image/avif" srcset="assets/fotos/opt/produto-balm-480.avif 480w, assets/fotos/opt/produto-balm-900.avif 900w" sizes="(min-width: 1024px) 22vw, 45vw"><source type="image/webp" srcset="assets/fotos/opt/produto-balm-480.webp 480w, assets/fotos/opt/produto-balm-900.webp 900w" sizes="(min-width: 1024px) 22vw, 45vw"><img class="cobre" src="assets/fotos/opt/produto-balm-900.jpg" srcset="assets/fotos/opt/produto-balm-480.jpg 480w, assets/fotos/opt/produto-balm-900.jpg 900w" sizes="(min-width: 1024px) 22vw, 45vw" width="900" height="900" alt="Frascos do Balm de Barba Shave sobre bancada de madeira" loading="lazy" decoding="async" data-foto="produto-balm"></picture></span>
-          <span class="produto__info"><span class="produto__nome">Balm de Barba</span><span class="produto__preco">R$ 69</span></span>
-          <span class="produto__pedir">Pedir pelo WhatsApp <span aria-hidden="true">→</span></span>
+          <span class="produto__foto"><picture><source type="image/avif" srcset="assets/fotos/opt/produto-balm-480.avif 480w, assets/fotos/opt/produto-balm-900.avif 900w" sizes="(min-width: 1024px) 18vw, 45vw"><source type="image/webp" srcset="assets/fotos/opt/produto-balm-480.webp 480w, assets/fotos/opt/produto-balm-900.webp 900w" sizes="(min-width: 1024px) 18vw, 45vw"><img class="cobre" src="assets/fotos/opt/produto-balm-900.jpg" srcset="assets/fotos/opt/produto-balm-480.jpg 480w, assets/fotos/opt/produto-balm-900.jpg 900w" sizes="(min-width: 1024px) 18vw, 45vw" width="900" height="900" alt="Frascos do Balm de Barba Shave sobre bancada de madeira" loading="lazy" decoding="async"></picture></span>
+          <span class="produto__info"><span class="produto__nome">Balm de Barba</span><span class="produto__preco mono">R$ 69</span></span>
+          <span class="produto__pedir mono">Pedir →</span>
         </a>
       </li>
-      <li class="produto">
+      <li class="produto produto--texto">
         <!-- [FALTA FOTO] produto-shampoo -->
         <a class="produto__link" href="https://wa.me/554796459086?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20o%20Shampoo%20Cuidados%20Especiais%20Shave." target="_blank" rel="noopener" data-cursor="Pedir">
-          <span class="produto__foto produto__foto--vazia" data-tilt3d aria-hidden="true"><span class="estrela">✦</span><span>Shampoo<br>Cuidados Especiais</span></span>
-          <span class="produto__info"><span class="produto__nome">Shampoo Cuidados Especiais</span><span class="produto__preco">R$ 74</span></span>
-          <span class="produto__pedir">Pedir pelo WhatsApp <span aria-hidden="true">→</span></span>
+          <span class="produto__info"><span class="produto__nome">Shampoo Cuidados Especiais</span><span class="produto__preco mono">R$ 74</span></span>
+          <span class="produto__pedir mono">Pedir →</span>
         </a>
       </li>
     </ul>
   </div>
 </section>
 
-<!-- 11. CURSOS SHAVE -->
+<!-- 09 CURSOS SHAVE -->
 <section class="cursos" id="cursos" aria-labelledby="cursos-titulo">
-  <div class="wrap">
-    <div class="cab"><span class="cab__idx">(08)</span><span class="cab__rot">Cursos Shave</span></div>
-    <div class="cursos__grade">
-      <figure class="cursos__foto" data-revela>
-        <picture><source type="image/avif" srcset="assets/fotos/opt/cursos-01-480.avif 480w, assets/fotos/opt/cursos-01-720.avif 720w" sizes="(min-width: 1024px) 36vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/cursos-01-480.webp 480w, assets/fotos/opt/cursos-01-720.webp 720w" sizes="(min-width: 1024px) 36vw, 92vw"><img class="cobre" src="assets/fotos/opt/cursos-01-720.jpg" srcset="assets/fotos/opt/cursos-01-480.jpg 480w, assets/fotos/opt/cursos-01-720.jpg 720w" sizes="(min-width: 1024px) 36vw, 92vw" width="720" height="1280" alt="Matheus Santana executando um corte enquanto outro profissional acompanha" loading="lazy" decoding="async" data-foto="cursos-01"></picture>
-        <svg class="cursos__regua" viewBox="0 0 20 400" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0V400M4 0H16M4 100H16M4 200H16M4 300H16M4 400H16M7 50H13M7 150H13M7 250H13M7 350H13"/></svg>
-      </figure>
-      <div class="cursos__texto">
-        <h2 class="t-lg" id="cursos-titulo" data-split>Formamos novos profissionais em <em>visagismo</em></h2>
-        <p>O mesmo olhar aplicado na cadeira, ensinado por Matheus Santana. Para barbeiros que querem ir além da técnica e entender a imagem de cada cliente.</p>
-        <a class="btn btn--claro" href="https://wa.me/554784924409?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20os%20Cursos%20Shave." target="_blank" rel="noopener" data-magnetic><span>Quero saber dos cursos</span></a>
-      </div>
+  <div class="wrap grade">
+    <p class="rot mono"><span>09</span> Cursos Shave</p>
+    <h2 class="cursos__titulo" id="cursos-titulo" data-linhas>Formamos novos profissionais em <em>visagismo.</em></h2>
+    <figure class="cursos__foto" data-revela><picture><source type="image/avif" srcset="assets/fotos/opt/cursos-01-480.avif 480w, assets/fotos/opt/cursos-01-720.avif 720w" sizes="(min-width: 1024px) 30vw, 92vw"><source type="image/webp" srcset="assets/fotos/opt/cursos-01-480.webp 480w, assets/fotos/opt/cursos-01-720.webp 720w" sizes="(min-width: 1024px) 30vw, 92vw"><img class="cobre" src="assets/fotos/opt/cursos-01-720.jpg" srcset="assets/fotos/opt/cursos-01-480.jpg 480w, assets/fotos/opt/cursos-01-720.jpg 720w" sizes="(min-width: 1024px) 30vw, 92vw" width="720" height="1280" alt="Matheus Santana executando um corte enquanto outro profissional acompanha" loading="lazy" decoding="async"></picture></figure>
+    <div class="cursos__texto">
+      <p>O mesmo olhar aplicado na cadeira, ensinado por Matheus Santana. Para barbeiros que querem ir além da técnica e entender a imagem de cada cliente.</p>
+      <a class="btn btn--claro" href="https://wa.me/554784924409?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20os%20Cursos%20Shave." target="_blank" rel="noopener"><span>Quero saber dos cursos</span></a>
     </div>
   </div>
 </section>
 
-<!-- 12. AVALIAÇÕES (lê data/avaliacoes.json; vazio = só o bloco do Google) -->
+<!-- 10 AVALIAÇÕES (lê data/avaliacoes.json; vazio = só o bloco do Google) -->
 <section class="avaliacoes" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
-  <div class="wrap">
-    <div class="cab"><span class="cab__idx">(09)</span><span class="cab__rot">Avaliações no Google</span></div>
+  <div class="wrap grade">
+    <p class="rot mono"><span>10</span> Avaliações no Google</p>
     <div class="google">
-      <h2 class="t-lg" id="avaliacoes-titulo">Quem já sentou <em>na&nbsp;cadeira</em></h2>
-      <div class="google__nota">
-        <strong data-conta="5,0">5,0</strong>
-        <span><span class="google__estrelas" aria-hidden="true">★★★★★</span><span>171 avaliações no Google</span></span>
+      <strong class="google__nota">5,0</strong>
+      <div>
+        <h2 class="google__titulo" id="avaliacoes-titulo">Quem já sentou <em>na cadeira</em></h2>
+        <p class="mono google__base"><span class="estrela">★★★★★</span> 171 avaliações no Google</p>
       </div>
     </div>
     <div class="avaliacoes__lista" data-avaliacoes hidden></div>
@@ -539,49 +552,42 @@
   </div>
 </section>
 
-<!-- 13. LOCALIZAÇÃO -->
+<!-- 11 LOCALIZAÇÃO -->
 <section class="contato" id="contato" aria-labelledby="contato-titulo">
-  <div class="wrap">
-    <div class="cab"><span class="cab__idx">(10)</span><span class="cab__rot">Visite</span></div>
-    <div class="contato__grade">
-      <div class="contato__texto">
-        <h2 class="t-xl" id="contato-titulo" data-split>Onde <em>estamos</em></h2>
-        <address class="contato__endereco">
-          Rua Walter Marquardt, 1147, Sala 8<br>
-          Barra do Rio Molha · Jaraguá do Sul/SC · 89259-700
-        </address>
-        <dl class="horario">
-          <div><dt>Segunda</dt><dd>14h – 21h</dd></div>
-          <div><dt>Terça a sexta</dt><dd>8h – 21h</dd></div>
-          <div><dt>Sábado</dt><dd>9h – 17h</dd></div>
-          <div><dt>Domingo</dt><dd>Fechado</dd></div>
-        </dl>
-        <div class="contato__acoes">
-          <a class="btn btn--claro" href="https://www.google.com/maps/search/?api=1&amp;query=Shave+St.+Anne+Barbearia+e+Visagismo+Jaragua+do+Sul" target="_blank" rel="noopener" data-magnetic><span>Como chegar</span></a>
-          <a class="link-seta" href="https://wa.me/554796459086?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Shave%20St.%20Anne." target="_blank" rel="noopener">WhatsApp (47) 99645-9086 <span aria-hidden="true">↗</span></a>
-        </div>
+  <div class="wrap grade">
+    <p class="rot mono"><span>11</span> Visite</p>
+    <div class="contato__texto">
+      <h2 class="t-lg" id="contato-titulo">Rua Walter Marquardt, 1147, <em>Sala 8</em></h2>
+      <address class="contato__endereco mono">Barra do Rio Molha · Jaraguá do Sul/SC · 89259-700</address>
+      <dl class="horario mono">
+        <div><dt>Segunda</dt><dd>14h – 21h</dd></div>
+        <div><dt>Terça a sexta</dt><dd>8h – 21h</dd></div>
+        <div><dt>Sábado</dt><dd>9h – 17h</dd></div>
+        <div><dt>Domingo</dt><dd>Fechado</dd></div>
+      </dl>
+      <div class="contato__acoes">
+        <a class="btn btn--claro" href="https://www.google.com/maps/search/?api=1&amp;query=Shave+St.+Anne+Barbearia+e+Visagismo+Jaragua+do+Sul" target="_blank" rel="noopener"><span>Como chegar</span></a>
+        <a class="link-seta" href="https://wa.me/554796459086?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Shave%20St.%20Anne." target="_blank" rel="noopener">WhatsApp (47) 99645-9086 <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="contato__mapa" data-revela>
-        <iframe title="Mapa: Shave St. Anne em Jaraguá do Sul" src="https://www.google.com/maps?q=Shave+St.Anne+Barbearia+e+Visagismo,+Rua+Walter+Marquardt+1147,+Jaragu%C3%A1+do+Sul+SC&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <span class="contato__mira" aria-hidden="true"></span>
-      </div>
+    </div>
+    <div class="contato__mapa">
+      <iframe title="Mapa: Shave St. Anne em Jaraguá do Sul" src="https://www.google.com/maps?q=Shave+St.Anne+Barbearia+e+Visagismo,+Rua+Walter+Marquardt+1147,+Jaragu%C3%A1+do+Sul+SC&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </div>
 </section>
 
-<!-- 14. CTA FINAL -->
+<!-- CTA FINAL -->
 <section class="final" id="agendar" aria-labelledby="final-titulo">
   <img class="final__logo" src="assets/fotos/logo.png" alt="" width="600" height="600" loading="lazy" aria-hidden="true">
   <div class="wrap final__miolo">
-    <p class="rotulo"><span class="estrela">✦</span> Shave St. Anne</p>
-    <h2 class="final__titulo" id="final-titulo" data-split-chars><em>Realce</em> seu visual.</h2>
-    <a class="btn btn--claro btn--gigante" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-magnetic data-cursor="Agendar"><span>Agendar horário</span> <span class="btn__seta" aria-hidden="true">→</span></a>
+    <p class="mono"><span class="estrela">✦</span> Shave St. Anne</p>
+    <h2 class="final__titulo" id="final-titulo" data-linhas><em>Realce</em> seu visual.</h2>
+    <a class="btn btn--claro btn--gigante" href="https://agendamento.avec.beauty/?slug=shave-stanne" target="_blank" rel="noopener" data-cursor="Agendar"><span>Agendar horário</span> <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
 </main>
 
-<!-- 15. FOOTER -->
 <footer class="rodape">
   <div class="wrap rodape__grade">
     <div class="rodape__marca">
@@ -589,47 +595,61 @@
       <p>Sua imagem em sintonia com o seu estilo de vida e personalidade.</p>
     </div>
     <nav class="rodape__col" aria-label="Rodapé">
-      <h3>Navegue</h3>
-      <a class="link-linha" href="#visagismo">Visagismo</a>
+      <h3 class="mono">Navegue</h3>
       <a class="link-linha" href="#servicos">Serviços</a>
+      <a class="link-linha" href="#consultoria">Consultoria</a>
       <a class="link-linha" href="#antes-depois">Antes &amp; Depois</a>
-      <a class="link-linha" href="#equipe">Equipe</a>
+      <a class="link-linha" href="#equipe">Barbeiros</a>
       <a class="link-linha" href="#cursos">Cursos</a>
     </nav>
     <div class="rodape__col">
-      <h3>Canais</h3>
+      <h3 class="mono">Canais</h3>
       <a class="link-linha" href="https://www.instagram.com/shavestanne.visagismojaragua/" target="_blank" rel="noopener">Instagram</a>
       <a class="link-linha" href="https://www.facebook.com/profile.php?id=61559972663357" target="_blank" rel="noopener">Facebook</a>
       <a class="link-linha" href="https://wa.me/554796459086?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Shave%20St.%20Anne." target="_blank" rel="noopener">WhatsApp</a>
       <a class="link-linha" href="https://linktr.ee/shave.stanne" target="_blank" rel="noopener">Linktree</a>
     </div>
     <div class="rodape__col">
-      <h3>Endereço</h3>
+      <h3 class="mono">Endereço</h3>
       <p>Rua Walter Marquardt, 1147, Sala 8<br>Barra do Rio Molha<br>Jaraguá do Sul/SC</p>
       <a class="link-linha" href="tel:+5547996459086">(47) 99645-9086</a>
     </div>
   </div>
-  <div class="wrap rodape__base">
+  <div class="wrap rodape__base mono">
     <span>© <span data-ano>2026</span> Shave St. Anne ✦ Barbearia e Visagismo</span>
     <span>Site por [MINHA EMPRESA]</span>
   </div>
 </footer>
 
-<!-- WhatsApp flutuante -->
 <a class="zap" href="https://wa.me/554796459086?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Shave%20St.%20Anne." target="_blank" rel="noopener" aria-label="Falar com a Shave St. Anne no WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4A10.4 10.4 0 0 1 5.4 15.8C5.4 10 10.2 5.3 16 5.3S26.6 10 26.6 15.8 21.8 26.4 16 26.4zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
 </a>
 
-<!-- Lightbox -->
-<dialog class="caixa" id="caixa" aria-label="Foto ampliada">
-  <button class="caixa__fechar" type="button" aria-label="Fechar foto">✕</button>
-  <button class="caixa__nav caixa__nav--ant" type="button" aria-label="Foto anterior">←</button>
-  <img class="caixa__img" src="" alt="">
-  <button class="caixa__nav caixa__nav--prox" type="button" aria-label="Próxima foto">→</button>
-  <span class="caixa__conta" aria-live="polite"></span>
+<!-- Player do Matheus (com som e legenda; nunca autoplay com som) -->
+<dialog class="player" id="player" aria-label="Vídeo: Matheus Santana explica a consultoria de visagismo">
+  <div class="player__miolo">
+    <video class="player__video" playsinline preload="none" data-poster="assets/consultoria/matheus-loop-poster.webp" width="720" height="1280">
+      <source data-src="assets/consultoria/matheus-consultoria-720.mp4" type="video/mp4">
+      <track kind="captions" srclang="pt" label="Português" src="assets/consultoria/matheus-consultoria.vtt" default>
+    </video>
+    <div class="player__controles mono">
+      <button type="button" class="player__btn" data-acao="play" aria-label="Reproduzir">▶</button>
+      <input class="player__barra" type="range" min="0" max="1000" value="0" aria-label="Posição do vídeo">
+      <span class="player__tempo">0:00</span>
+      <button type="button" class="player__btn" data-acao="som" aria-label="Silenciar">Som</button>
+      <button type="button" class="player__btn" data-acao="legenda" aria-pressed="true" aria-label="Legenda">CC</button>
+      <button type="button" class="player__btn" data-acao="tela" aria-label="Tela cheia">⤢</button>
+    </div>
+  </div>
+  <button class="player__fechar" type="button" aria-label="Fechar vídeo">✕</button>
 </dialog>
 
-<!-- Cursor customizado (desktop) -->
+<!-- Lightbox dos trabalhos -->
+<dialog class="caixa" id="caixa" aria-label="Vídeo do trabalho">
+  <video class="caixa__video" playsinline controls muted loop preload="none" width="720" height="1280"></video>
+  <button class="caixa__fechar" type="button" aria-label="Fechar vídeo">✕</button>
+</dialog>
+
 <div class="cursor" aria-hidden="true"><span class="cursor__ponto"></span><span class="cursor__anel"><span class="cursor__rot"></span></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
