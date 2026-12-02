@@ -120,7 +120,12 @@
       });
     }, { rootMargin: '120px 0px', threshold: 0.15 });
     videosLoop.forEach(function (v) { io.observe(v); });
-    d.addEventListener('visibilitychange', function () { if (d.hidden) videosLoop.forEach(function (v) { v.pause(); }); });
+    // aba em segundo plano: pausa; ao voltar, retoma os vídeos que estão na tela
+    d.addEventListener('visibilitychange', function () {
+      if (d.hidden) videosLoop.forEach(function (v) { v.pause(); });
+      else visiveis.forEach(function (v) { if (v.paused) tocar(v); });
+    });
+    window.addEventListener('pageshow', function () { visiveis.forEach(function (v) { if (v.paused) tocar(v); }); });
     // iPhone em Modo de Pouca Energia bloqueia o autoplay: o primeiro toque (gesto do usuário) libera os vídeos visíveis
     var liberar = function (e) {
       if (e && e.target && e.target.closest && e.target.closest('[data-pausa-hero]')) return;
