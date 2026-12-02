@@ -549,3 +549,18 @@ video::-webkit-media-controls { display: none !important; }
 }
 .hero__pausa:hover, .hero__pausa:focus-visible { color: var(--marfim); background-size: 100% 1px; }
 @media (max-width: 599px) { .hero__role { display: none; } .hero__pe { font-size: .6rem; letter-spacing: .04em; } .hero__pe > *, .hero__pausa { white-space: nowrap; font-size: .6rem; letter-spacing: .04em; } }
+
+/* hero: no celular a coluna não existe (display: contents mantém o layout original);
+   no desktop/paisagem ela agrupa palavra + frase + botões, centralizados na altura do quadro do vídeo */
+.hero__coluna { display: contents; }
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .hero__coluna {
+    display: flex; flex-direction: column; justify-content: center; gap: clamp(1.75rem, 5vh, 3.25rem);
+    position: absolute; z-index: 3; left: var(--pad); top: calc(var(--topo-h) + 2.5vh); bottom: calc(56px + 3.5vh);
+    width: min(52vw, 860px);
+  }
+  .hero__coluna .hero__titulo, .hero__coluna .hero__frase { position: static; inset: auto; }
+  .hero__palavra { font-size: clamp(5.5rem, 11.5vw, 13.5rem); line-height: .86; }
+  .hero__coluna .hero__frase { max-width: min(40rem, 46vw); }
+}
+@media (min-width: 768px) and (max-width: 1199px) and (min-aspect-ratio: 1/1) { .hero__coluna .oculta-mob { display: none; } }
