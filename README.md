@@ -8,7 +8,7 @@ css/style.css           estilos (cores e fontes no topo, em :root)
 js/main.js              interações e animações (GSAP + ScrollTrigger + SplitText + Lenis via CDN)
 assets/fotos/           fotos originais (.jpg), logo.png, logo-branco.png, og-share.jpg
 assets/fotos/opt/       versões otimizadas de cada foto: AVIF, WebP e JPG em 2 larguras
-assets/fonts/           Bodoni Moda + Manrope (locais, com preload)
+assets/fonts/           Instrument Serif + Inter Tight (locais, com preload)
 assets/favicon*.png/ico favicons gerados a partir do logo
 data/avaliacoes.json    avaliações reais (vazio = mostra só o bloco do Google)
 ```
@@ -91,7 +91,7 @@ Topo do `css/style.css` (`:root`). Verde Shave `#446D33` (amostrado do logo), ve
 
 **[CONFIRMAR] com o cliente**
 3. **Equipe**: nomes e funções de **Keiti Padilha** e **Andrey Guterres** (hoje aparece `[CONFIRMAR função]`), e se há mais profissionais.
-4. **Copy das 4 etapas do método** (seção "O que é visagismo"): é copy sugerida.
+4. **Copy das 4 etapas do método** (seção "O que é visagismo") e do **Manifesto**: é copy sugerida. No manifesto, só a 1ª frase ("Cada trabalho começa muito antes da tesoura ou da máquina.") é do próprio Matheus, tirada da página da barbearia no Google.
 5. **Copy da Consultoria** e dos **Cursos Shave**: escrita a partir do site antigo (Google Sites) e da bio do Instagram.
 6. **Nota do Google** "5,0 · 171 avaliações" (hero e bloco de avaliações): dado real, conferido em 01/12/2026. Atualize de tempos em tempos (busque `171 avaliações` no HTML).
 7. **Horário**: tirado do Google Maps (Seg 14h–21h · Ter–Sex 8h–21h · Sáb 9h–17h · Dom fechado). Confirmar.
