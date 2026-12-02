@@ -9,7 +9,6 @@
 
   var d = document, h = d.documentElement;
   var reduz = h.classList.contains('reduz-movimento');
-  var soPoster = h.classList.contains('so-poster');
   var ponteiroFino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var gsap = window.gsap;
   var temGSAP = !!(gsap && window.ScrollTrigger);
@@ -80,24 +79,17 @@
   botaoMenu.addEventListener('click', function () { menuAberto ? fecharMenu() : abrirMenu(); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuAberto) { fecharMenu(); botaoMenu.focus(); } });
 
-  /* ---------------- vídeos: carregam e tocam só quando visíveis ---------------- */
+  /* ---------------- vídeos: carregam antes de aparecer e tocam sozinhos quando visíveis ---------------- */
   var largura = function () { return window.innerWidth < 768 ? 540 : 720; };
   function prepararVideo(v) {
     if (v.dataset.pronto || !v.dataset.src) return;
     v.dataset.pronto = '1';
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.preload = 'auto';
     v.src = v.dataset.src + '-' + largura() + '.mp4';
-    v.muted = true; v.setAttribute('muted', '');
   }
-  var videosLoop = $$('video[data-src]');
-  // posters só quando o vídeo se aproxima da tela (economiza dados no carregamento)
   var porPoster = function (v) { if (v.dataset.poster && !v.getAttribute('poster')) v.setAttribute('poster', v.dataset.poster); };
-  var comPoster = $$('video[data-poster]').filter(function (v) { return !v.closest('dialog'); });
-  if ('IntersectionObserver' in window) {
-    var ioPoster = new IntersectionObserver(function (en) {
-      en.forEach(function (e) { if (e.isIntersecting) { porPoster(e.target); ioPoster.unobserve(e.target); } });
-    }, { rootMargin: '900px 0px' });
-    comPoster.forEach(function (v) { ioPoster.observe(v); });
-  } else comPoster.forEach(porPoster);
+  var videosLoop = $$('video[data-src]');
   var visiveis = [];
   var heroVideo = $('.hero__video'), botaoPausa = $('[data-pausa-hero]');
   var rotuloPausa = function () {
@@ -107,33 +99,46 @@
     botaoPausa.setAttribute('aria-pressed', parado ? 'true' : 'false');
   };
   var tocar = function (v) {
-    if (v.dataset.pausadoUsuario) return;
+    if (v.dataset.pausadoUsuario || d.hidden) return;
     prepararVideo(v);
     var p = v.play(); if (p && p.catch) p.catch(function () { if (v === heroVideo) rotuloPausa(); });
   };
-  if (!soPoster && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entradas) {
+  var tocarVisiveis = function () { visiveis.forEach(function (v) { if (v.paused) tocar(v); }); };
+  // se o play falhou porque o vídeo ainda não tinha dados, tenta de novo quando ficar pronto
+  videosLoop.forEach(function (v) {
+    v.addEventListener('canplay', function () { if (v.paused && visiveis.indexOf(v) > -1) tocar(v); });
+  });
+  if ('IntersectionObserver' in window) {
+    // 1) começa a baixar (vídeo e poster) ~1 tela antes de aparecer, para já entrar tocando
+    var ioCarregar = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { porPoster(e.target); prepararVideo(e.target); ioCarregar.unobserve(e.target); } });
+    }, { rootMargin: '700px 300px' });
+    $$('video[data-poster], video[data-src]').forEach(function (v) { if (!v.closest('dialog')) ioCarregar.observe(v); });
+    // 2) toca quando aparece, pausa quando sai (economiza bateria e CPU)
+    var ioTocar = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) {
         var v = en.target;
         if (en.isIntersecting) { if (visiveis.indexOf(v) < 0) visiveis.push(v); tocar(v); }
         else { visiveis = visiveis.filter(function (x) { return x !== v; }); if (!v.paused) v.pause(); }
       });
-    }, { rootMargin: '120px 0px', threshold: 0.15 });
-    videosLoop.forEach(function (v) { io.observe(v); });
-    // aba em segundo plano: pausa; ao voltar, retoma os vídeos que estão na tela
-    d.addEventListener('visibilitychange', function () {
-      if (d.hidden) videosLoop.forEach(function (v) { v.pause(); });
-      else visiveis.forEach(function (v) { if (v.paused) tocar(v); });
-    });
-    window.addEventListener('pageshow', function () { visiveis.forEach(function (v) { if (v.paused) tocar(v); }); });
-    // iPhone em Modo de Pouca Energia bloqueia o autoplay: o primeiro toque (gesto do usuário) libera os vídeos visíveis
-    var liberar = function (e) {
-      if (e && e.target && e.target.closest && e.target.closest('[data-pausa-hero]')) return;
-      visiveis.forEach(function (v) { if (v.paused) tocar(v); });
-      ['touchend', 'click', 'keydown'].forEach(function (t) { d.removeEventListener(t, liberar, true); });
-    };
-    ['touchend', 'click', 'keydown'].forEach(function (t) { d.addEventListener(t, liberar, { capture: true, passive: true }); });
+    }, { threshold: 0.1 });
+    videosLoop.forEach(function (v) { ioTocar.observe(v); });
+  } else {
+    videosLoop.forEach(function (v) { porPoster(v); visiveis.push(v); tocar(v); });
   }
+  // aba em segundo plano: pausa; ao voltar, retoma os vídeos que estão na tela
+  d.addEventListener('visibilitychange', function () {
+    if (d.hidden) videosLoop.forEach(function (v) { v.pause(); });
+    else tocarVisiveis();
+  });
+  window.addEventListener('pageshow', tocarVisiveis);
+  // iPhone em Modo de Pouca Energia bloqueia o autoplay: cada toque/deslize (gesto do usuário) libera os vídeos visíveis
+  ['touchend', 'pointerup', 'keydown'].forEach(function (t) {
+    d.addEventListener(t, function (e) {
+      if (e.target && e.target.closest && e.target.closest('[data-pausa-hero]')) return;
+      tocarVisiveis();
+    }, { capture: true, passive: true });
+  });
   if (heroVideo && botaoPausa) {
     heroVideo.addEventListener('play', rotuloPausa);
     heroVideo.addEventListener('pause', rotuloPausa);

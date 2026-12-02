@@ -6,7 +6,9 @@ A v1 está guardada na tag git `v1` (`git checkout v1` para ver). Prints lado a 
 ```
 index.html               página única
 css/style.css            estilos (cores, fontes e tamanhos no topo, em :root)
-js/main.js               vídeos, player, comparadores e coreografia (GSAP + ScrollTrigger + SplitText + Lenis via CDN)
+js/main.js               vídeos, player, comparadores e coreografia
+js/vendor/               GSAP 3.13 + ScrollTrigger + SplitText e Lenis 1.3.4 (hospedados no próprio site, sem CDN)
+vercel.json              cache na Vercel: fontes 1 ano, js/vendor 30 dias, fotos e vídeos 1 dia
 assets/fonts/            Fraunces (títulos) · Satoshi (texto) · Geist Mono (medidas) — locais, woff2
 assets/espaco/           vídeo do hero, tour do espaço (vídeos + foto do salão)
 assets/consultoria/      vídeo completo do Matheus (com som), loop mudo, legenda .vtt, rosto da análise
@@ -24,7 +26,7 @@ Com "reduzir movimento" ligado no sistema o site fica estático e os vídeos vir
 para ver o motion mesmo assim: `http://localhost:5510/?movimento=1`.
 
 ## Estrutura da v2
-Hero ("VISAGISMO" com o vídeo dentro das letras) · 01 Manifesto · 02 Carta de serviços · 03 Consultoria (vídeo do Matheus + análise facial) · 04 Antes & Depois · 05 Barbeiros · 06 O espaço · 07 Trabalhos em vídeo · 08 Linha Shave · 09 Cursos · 10 Avaliações · 11 Localização · CTA final.
+Hero (celular: vídeo em tela cheia; PC: "Visagismo" à esquerda e o vídeo vertical inteiro num quadro, com fundo desfocado) · 01 Manifesto · 02 Carta de serviços · 03 Consultoria (vídeo do Matheus + análise facial) · 04 Antes & Depois · 05 Barbeiros · 06 O espaço · 07 Trabalhos em vídeo · 08 Linha Shave · 09 Cursos · 10 Avaliações · 11 Localização · CTA final.
 
 ## Como trocar…
 
@@ -40,7 +42,9 @@ ffmpeg -ss INICIO -t 8 -i bruto.mp4 -vf scale=720:-2,fps=30 -an -c:v libx264 -pr
 ffmpeg -ss INICIO -t 8 -i bruto.mp4 -vf scale=540:-2,fps=30 -an -c:v libx264 -preset slow -crf 29 -pix_fmt yuv420p -movflags +faststart nome-540.mp4
 ffmpeg -ss INICIO -i bruto.mp4 -frames:v 1 -vf scale=720:-2 nome-poster.webp
 ```
-Loops decorativos: sem áudio, 6–12 s, < 2,5 MB. Eles só tocam quando estão na tela.
+Loops decorativos: sem áudio, 6–12 s, < 2,5 MB. Começam a baixar ~1 tela antes de aparecer e tocam sozinhos quando entram na tela (pausam ao sair, para poupar bateria). Tocam mesmo com "reduzir movimento" ligado; no iPhone em Modo de Pouca Energia, o 1º toque na tela libera.
+
+**Cache** — fotos e vídeos ficam 1 dia em cache no navegador. Ao trocar um arquivo mantendo o mesmo nome, quem já visitou pode ver o antigo por até 1 dia; para trocar na hora, use um nome novo (ex.: `t01b`).
 
 **Legenda do vídeo da consultoria** — `assets/consultoria/matheus-consultoria.vtt` (texto editável; transcrito com whisper e revisado à mão).
 
